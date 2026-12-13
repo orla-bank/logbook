@@ -7,8 +7,8 @@ status: backlog
 priority: p2
 size: s
 tags: [migration]
-repos: [keel-accounts]
-modules: [ledger]
+repos: [keel-ledger, keel-accounts]
+modules: [ledger, accounts]
 legacy: [ledger, accounts]
 epic: ""
 depends_on: []

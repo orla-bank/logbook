@@ -7,8 +7,8 @@ status: backlog
 priority: p2
 size: s
 tags: [migration]
-repos: [current-boleto]
-modules: [pix]
+repos: [current-pix, current-boleto]
+modules: [pix, boleto]
 legacy: [pix, boleto]
 epic: ""
 depends_on: []

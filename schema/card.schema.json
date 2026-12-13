@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/orla-bank/logbook/schema/card.schema.json",
+  "title": "Card do logbook (frontmatter)",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "product",
+    "type",
+    "status",
+    "owner",
+    "created",
+    "updated"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]+-[1-9][0-9]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "feature",
+        "bug",
+        "chore",
+        "spike",
+        "migration",
+        "epic",
+        "decision"
+      ]
+    },
+    "status": {
+      "enum": [
+        "backlog",
+        "ready",
+        "doing",
+        "review",
+        "blocked",
+        "done",
+        "cancelled"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        ""
+      ]
+    },
+    "size": {
+      "enum": [
+        "s",
+        "m",
+        "l",
+        ""
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "migration",
+          "contract",
+          "money",
+          "tenancy",
+          "security",
+          "regulatory",
+          "needs-decision",
+          "docs",
+          "infra"
+        ]
+      }
+    },
+    "repos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "legacy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "epic": {
+      "type": "string"
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]+-[1-9][0-9]*$"
+      }
+    },
+    "owner": {
+      "type": "string"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "by",
+          "session",
+          "until"
+        ],
+        "properties": {
+          "by": {
+            "type": "string"
+          },
+          "session": {
+            "type": "string"
+          },
+          "front": {
+            "type": "string"
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "blocked_by": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

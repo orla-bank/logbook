@@ -7,8 +7,8 @@ status: backlog
 priority: p2
 size: s
 tags: [migration]
-repos: [platform-approvals]
-modules: [organizations]
+repos: [platform-notification, platform-card-vault]
+modules: [notification, card-vault]
 legacy: [notification, hsm]
 epic: ""
 depends_on: []

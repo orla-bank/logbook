@@ -7,8 +7,8 @@ status: backlog
 priority: p2
 size: s
 tags: [migration]
-repos: [rudder-activity]
-modules: [reconciliation]
+repos: [rudder-treasury, rudder-compliance, rudder-activity]
+modules: [treasury, compliance, activity]
 legacy: [treasury, compliance, activity]
 epic: ""
 depends_on: []

@@ -7,8 +7,8 @@ status: backlog
 priority: p2
 size: s
 tags: [migration]
-repos: [coral-card-billing]
-modules: [cards]
+repos: [coral-cards, coral-credit, coral-card-billing]
+modules: [cards, credit, card-billing]
 legacy: [cards, credit, billing]
 epic: ""
 depends_on: []

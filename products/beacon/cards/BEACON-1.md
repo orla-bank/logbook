@@ -7,8 +7,8 @@ status: backlog
 priority: p2
 size: s
 tags: [migration]
-repos: [beacon-customer-auth]
-modules: [parties]
+repos: [beacon-parties, beacon-onboarding, beacon-customer-auth]
+modules: [parties, onboarding, customer-auth]
 legacy: [parties, onboarding, identity]
 epic: ""
 depends_on: []
