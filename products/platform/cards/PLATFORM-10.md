@@ -3,7 +3,7 @@ id: PLATFORM-10
 title: Aprovação PCI para dois domínios de chave no mesmo deploy do card-vault
 product: platform
 type: decision
-status: doing
+status: review
 priority: p1
 size: s
 tags: [security, regulatory]
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:43-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/orla/commit/4e316c0]
 created: 2026-12-13
 updated: "2026-12-13T12:43-03:00"
 ---
