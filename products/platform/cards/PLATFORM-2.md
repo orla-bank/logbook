@@ -3,7 +3,7 @@ id: PLATFORM-2
 title: Dividir a orla-workflows em orla-workflows-client e orla-workflows-worker
 product: platform
 type: feature
-status: review
+status: done
 priority: p0
 size: m
 tags: []
@@ -13,16 +13,11 @@ legacy: []
 epic: ""
 depends_on: [OCEAN-3]
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: platform-2-workflows
-    front: ""
-    until: "2026-12-13T16:20-03:00"
 blocked_by: ""
 reason: ""
 evidence: [https://github.com/orla-bank/platform/pull/1]
 created: 2026-12-13
-updated: "2026-12-13T12:20-03:00"
+updated: "2026-12-13T12:35-03:00"
 ---
 
 ## Objetivo
