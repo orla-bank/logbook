@@ -6,7 +6,7 @@ type: decision
 status: doing
 priority: p1
 size: m
-tags: [needs-decision, security]
+tags: [security]
 repos: [platform, deploy]
 modules: []
 legacy: []
@@ -31,8 +31,8 @@ Decidir onde ficam as credenciais das conexões do Connect e os outros segredos 
 
 ## Critério de aceite
 
-- [ ] Decisão tomada pelo dono do projeto
-- [ ] ADR registrada
+- [x] Decisão tomada pelo dono do projeto
+- [x] ADR registrada
 
 ## Contexto
 
