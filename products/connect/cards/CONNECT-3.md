@@ -3,7 +3,7 @@ id: CONNECT-3
 title: Criar o runtime do Orla Connect no connect-runtime
 product: connect
 type: feature
-status: ready
+status: doing
 priority: p1
 size: l
 tags: [contract, tenancy, security]
@@ -13,6 +13,11 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: connect-3-runtime
+    front: F3
+    until: "2026-12-13T16:31-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
