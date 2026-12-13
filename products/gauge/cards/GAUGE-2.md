@@ -3,7 +3,7 @@ id: GAUGE-2
 title: Score externo no orçamento do cartão e postura padrão de fraud.assess e limits.check
 product: gauge
 type: decision
-status: doing
+status: review
 priority: p1
 size: s
 tags: [security]
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:44-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/gauge-rules/commit/3a92f23]
 created: 2026-12-13
 updated: "2026-12-13T12:44-03:00"
 ---
