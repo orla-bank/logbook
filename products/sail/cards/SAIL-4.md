@@ -40,3 +40,10 @@ Decidir a ADR Proposed do split de pagamento na adquirência.
 - `services/sail-acquiring/docs/adr/0020-split-de-pagamento-para-marketplace.md`
 
 ## Handoffs
+
+### 2026-12-13T12:45-03:00 · decisions-recorder · orchestrator
+- Feito: decisão do dono (2026-12-13, critério: a opção mais madura, profissional, escalável e segura) registrada. ADR 0020 do `acquiring` Accepted; pontos abertos fechados pela opção mais segura: UR por recebedor, limite de subcredenciador como parâmetro regulatório, retenção de risco por recebedor, chargeback e MDR proporcionais.
+- Estado: docs atualizados e enviados à `main`; evidência: https://github.com/orla-bank/sail-acquiring/commit/b449a86
+- Decisões: as do dono, sem reabrir.
+- Próximo passo: nenhum neste card; os cards de implementação seguem o que está nas ADRs e SPECs.
+- Não fazer: não reabrir a decisão.
