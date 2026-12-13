@@ -3,7 +3,7 @@ id: SAIL-2
 title: Contratos do BIN e do card-vault no apis
 product: sail
 type: feature
-status: doing
+status: review
 priority: p1
 size: m
 tags: [contract, security]
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:23-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/apis/pull/1]
 created: 2026-12-13
 updated: "2026-12-13T12:23-03:00"
 ---
