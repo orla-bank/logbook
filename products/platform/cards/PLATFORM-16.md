@@ -3,7 +3,7 @@ id: PLATFORM-16
 title: "Backend de segredos da célula: Vault ou External Secrets"
 product: platform
 type: decision
-status: review
+status: done
 priority: p1
 size: m
 tags: [security]
@@ -13,11 +13,6 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: decisions-recorder
-    front: ""
-    until: "2026-12-13T16:46-03:00"
 blocked_by: ""
 reason: ""
 evidence: [https://github.com/orla-bank/orla/commit/734be69]
