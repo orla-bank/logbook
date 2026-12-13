@@ -17,12 +17,12 @@ claims:
   - by: orchestrator
     session: platform-7-cell-infra
     front: ""
-    until: "2026-12-13T16:12-03:00"
+    until: "2026-12-13T16:19-03:00"
 blocked_by: "Dúvida para o dono: Kafka da célula por Strimzi ou serviço gerenciado (a ADR 0037 deixa os dois)? E o card só escreve manifestos, sem aplicar nada na AWS?"
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T12:12-03:00"
+updated: "2026-12-13T12:19-03:00"
 ---
 
 ## Objetivo
@@ -45,3 +45,10 @@ Subir na célula o Temporal sobre Postgres e o Kafka pelo Strimzi.
 - `docs/adr/0037-kafka-na-celula-por-strimzi-ou-gerenciado.md`
 
 ## Handoffs
+
+### 2026-12-13T12:19-03:00 · platform-7-cell-infra · orchestrator
+- Feito: PRs ligados orla-bank/deploy#1 (chart `orla-cell`, células `staging` e `prod`, `apps/`), orla-bank/infra#1 (docs só Strimzi) e orla-bank/orla#1 (ADR 0037). Nada aplicado.
+- Estado: em review. `helm template` e `kubeconform` não rodaram: não há os binários e o dono não aprovou baixar as imagens. Houve `kubectl kustomize` dos apps, renderização aproximada com `text/template` do Go e leitura dos templates do chart do Temporal (antes da pergunta, cópias de alguns deles e do values.yaml foram salvas no diretório temporário da sessão). Os checkouts `deploy/` e `infra/` ficaram nas branches `platform-7-*`; o PR da ADR usa o worktree `.worktrees/platform-7-adr-0037`.
+- Decisões: Strimzi sem opção gerenciada (dono, 13/12); `deploy` não tinha manifestos, então segue a estrutura planejada no README e nas ADRs 0001 e 0002; backup pelo plugin Barman Cloud, com o `spec.configuration` por célula; `numHistoryShards: 512` (não muda depois do primeiro deploy).
+- Próximo passo: com `helm` disponível, rodar `helm template` e `kubeconform` no `charts/orla-cell` e no chart do Temporal com os values das duas células.
+- Não fazer: não aplicar em cluster ou nuvem. Ficaram de fora Apicurio, autenticação no Kafka, criação de tópicos, alertas, buckets e identidades no `infra`, e as citações a Kafka gerenciado em `docs/adr/README.md`, ADR 0019 e 07-platform.
