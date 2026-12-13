@@ -3,7 +3,7 @@ id: CHANNEL-2
 title: Formato e carga do arquivo de BINs das bandeiras
 product: channel
 type: feature
-status: review
+status: done
 priority: p1
 size: m
 tags: []
@@ -13,16 +13,11 @@ legacy: []
 epic: ""
 depends_on: [SAIL-2]
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: channel-2-bin-file
-    front: ""
-    until: "2026-12-13T16:48-03:00"
 blocked_by: "Dúvida para o dono: quais bandeiras entram primeiro e onde está a especificação do arquivo de BINs de cada uma? Agente não tem o layout oficial"
 reason: ""
 evidence: [https://github.com/orla-bank/channel-network/commit/dd7ebb3d56386ca50d81a31ebec9d2fe88b803b7]
 created: 2026-12-13
-updated: "2026-12-13T12:48-03:00"
+updated: "2026-12-13T13:17-03:00"
 ---
 
 ## Objetivo
