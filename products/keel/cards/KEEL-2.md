@@ -29,12 +29,12 @@ Migrar o ledger para o padrão de pacotes único e o split Maven, validando o pa
 - [ ] Pacote `com.orla.keel.ledger` com as pastas da ADR 0027, sem `domain/`, `application/port/` nem `adapter/`
 - [ ] Casos de uso como `I*UseCase` com `impl/`; invariantes do journal e do hold em métodos da `entity`
 - [ ] Portas falsas em memória trocadas por testes com Testcontainers e testes de unidade da `entity`
-- [ ] Cenário de dois tenants em paralelo sem vazamento passando
 - [ ] Artefatos `keel-ledger-core`, `-api`, `-worker` e `-workflow-api`
 - [ ] PR aberto no `keel-ledger`
 
 ## Contexto
 
+- O cenário de dois tenants foi para o KEEL-7, porque o schema ainda não tem `tenant_id` nem RLS
 - `docs/adr/0027-estilo-por-modulo-e-pastas.md`
 - `docs/adr/0033-worker-do-temporal-em-deployment-proprio.md`
 - `services/keel-ledger/SPEC.md`
