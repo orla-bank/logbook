@@ -25,6 +25,12 @@ Saia quando o contexto estiver perto do limite, quando a frente acabar, quando t
    - travou por algo de fora: `make move ID=<ID> S=blocked B="<o que falta>"`;
    - vai parar sem terminar e sem handoff de continuação: `make release ID=<ID> [F=<frente>]`.
 
+3. Limpe o Docker do que a sessão usou nos testes, sem tocar no que outra sessão está usando:
+   - `docker compose down -v` em cada stack que você subiu (por exemplo `orla up`);
+   - `docker container prune -f` e `docker volume prune -af`: só removem containers parados e volumes sem container, então não atingem testes de outra sessão em andamento;
+   - `docker network prune -f`;
+   - nunca rode `docker rm -f` em container em execução nem apague imagens, que os outros testes reaproveitam.
+
 Escreva o handoff para quem não viu nada desta sessão: o que foi feito, onde está (branch, commit, PR), o que foi decidido e por quê, o primeiro passo de quem continuar e o que não tentar de novo.
 
 ## Nunca
