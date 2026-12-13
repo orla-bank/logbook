@@ -17,12 +17,12 @@ claims:
   - by: orchestrator
     session: connect-3-runtime
     front: F2
-    until: "2026-12-13T16:16-03:00"
+    until: "2026-12-13T16:31-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T12:16-03:00"
+updated: "2026-12-13T12:31-03:00"
 ---
 
 ## Objetivo
@@ -79,3 +79,11 @@ Ter o primeiro corte do runtime do Connect em Go: os seis recursos, a execução
 - Próximo passo: F2 no connect-runtime consumindo `github.com/orla-bank/apis/gen/go/orla/connect/v1`.
 - Não fazer: não pôr `google.api.http` no pacote interno; não criar `tenant_id` em mensagem.
 - Perguntas: (1) o pacote público `orla.public.connect.v1` (REST do SPEC seção 8) e o `scope` no `access` ficam para outro card? (2) callers de ConnectAdminService: só `cell-agent` por ora, falta definir quem fala pelo console. (3) catálogo de erros diz `CONNECTION_CIRCUIT_OPEN`, o SPEC diz `CIRCUIT_OPEN`; seguimos o catálogo.
+
+### 2026-12-13T12:31-03:00 · connect-3-runtime · orchestrator · F2
+- Feito: F2. Serviço Go `github.com/orla-bank/connect-runtime` com `cmd/connect`, `internal/{catalog,execution,server,tenancy,apperr,clock,config,store}`, `db/migrations` (goose embutido) e `db/queries` (sqlc). Toda tabela com `tenant_id`, RLS habilitada e forçada pela `orla.tenant`. API gRPC `ConnectAdminService` inteira e `ConnectService.GetExecution`; `Invoke` e `ResolveExecution` ficam para a F3. Credencial só de escrita, selada com AES-256-GCM (`CONNECT_CREDENTIAL_KEY`).
+- Estado: branch `feat/connect-3-runtime` do connect-runtime, commits 17fa410..6230fb8, sem push. `go test -race ./...` verde contra Postgres real, com o teste de dois tenants em paralelo e a recusa sem `orla-tenant`. Testes com OrbStack pedem `DOCKER_HOST=unix:///Users/furqas/.orbstack/run/docker.sock`. `go.work` local (não versionado) aponta para o worktree do apis.
+- Decisões: `internal/tenancy` local no lugar da `orla-go`, que ainda não existe. O Binding exige conector `PUBLISHED` do mesmo provedor da conexão. `*.dominio` casa um rótulo só.
+- Próximo passo: F3 (`internal/runtime`) e F4 (`internal/egress`) pelas costuras da nota `connect-3-f2-seams.md` da pasta de notas da sessão.
+- Não fazer: não versionar `go.work` nem pôr `replace` no `go.mod`.
+- Perguntas: (1) backend real do segredo (Vault ou External Secrets) e rotação da chave; (2) códigos de erro novos fora do catálogo: `CONNECTOR_VERSION_IMMUTABLE`, `CONNECTOR_CAPABILITY_MISSING`, `CONNECTION_PROVIDER_MISMATCH`, `BINDING_ALREADY_EXISTS`, `EXECUTION_TRANSITION_NOT_ALLOWED`; (3) como o Go consome o `gen/go` do apis, que não é versionado; (4) papel do relay do outbox que lê além da RLS; (5) `posture` e `sync_budget_ms` ficam para o CONNECT-2.
