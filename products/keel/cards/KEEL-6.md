@@ -3,7 +3,7 @@ id: KEEL-6
 title: Dívida de tarifa sem saldo
 product: keel
 type: decision
-status: doing
+status: review
 priority: p2
 size: s
 tags: [money]
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:45-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/keel-pricing/commit/cb967c1]
 created: 2026-12-13
 updated: "2026-12-13T12:45-03:00"
 ---
