@@ -3,7 +3,7 @@ id: PLATFORM-16
 title: "Backend de segredos da célula: Vault ou External Secrets"
 product: platform
 type: decision
-status: doing
+status: review
 priority: p1
 size: m
 tags: [security]
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:46-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/orla/commit/734be69]
 created: 2026-12-13
 updated: "2026-12-13T12:46-03:00"
 ---
