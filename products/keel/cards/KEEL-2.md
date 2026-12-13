@@ -56,7 +56,7 @@ Migrar o ledger para o padrão de pacotes único e o split Maven, validando o pa
 ### F2 · Invariantes na entity e repositório jOOQ
 - arquivos: services/keel-ledger/keel-ledger-core/src/main/java/com/orla/keel/ledger/entity, services/keel-ledger/keel-ledger-core/src/main/java/com/orla/keel/ledger/repository
 - depende de: F1
-- [ ] feito
+- [x] feito
 
 ### F3 · Casos de uso com I*UseCase e impl
 - arquivos: services/keel-ledger/keel-ledger-core/src/main/java/com/orla/keel/ledger/usecase
