@@ -3,7 +3,7 @@ id: PLATFORM-3
 title: Gerar o esqueleto de serviço no padrão único com orla new module
 product: platform
 type: feature
-status: doing
+status: review
 priority: p0
 size: m
 tags: []
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:51-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/dev/commit/eb146fb]
 created: 2026-12-13
 updated: "2026-12-13T12:51-03:00"
 ---
