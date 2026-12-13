@@ -1,9 +1,9 @@
 ---
 id: PLATFORM-4
-title: "Dar uma porta própria a cada serviço dividido no dev/services.yaml"
+title: Dar uma porta própria a cada serviço dividido no dev/services.yaml
 product: platform
 type: chore
-status: ready
+status: doing
 priority: p0
 size: s
 tags: []
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: [OCEAN-3]
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: platform-4-ports
+    front: ""
+    until: "2026-12-13T16:12-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:12-03:00"
 ---
 
 ## Objetivo
