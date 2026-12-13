@@ -17,12 +17,12 @@ claims:
   - by: orchestrator
     session: platform-4-ports
     front: ""
-    until: "2026-12-13T16:12-03:00"
+    until: "2026-12-13T16:16-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T12:12-03:00"
+updated: "2026-12-13T12:16-03:00"
 ---
 
 ## Objetivo
@@ -41,3 +41,10 @@ Acabar com as portas compartilhadas herdadas dos repositórios que guardavam mai
 - `dev/SPEC.md`
 
 ## Handoffs
+
+### 2026-12-13T12:16-03:00 · platform-4-ports · orchestrator
+- Feito: cada serviço de `services/` tem porta própria no `dev/services.yaml`; tabelas do `07-platform` e do `dev/SPEC.md` e os SPECs/READMEs dos divididos atualizados.
+- Estado: em `main`, com push. dev cd76250, orla ca8e615 e um commit em cada um dos 9 serviços com SPEC alterado.
+- Decisões: nenhuma porta que já era única mudou. Novas: events-hub 9101, customer-auth 9103, gateway-authz 9104, ted 9105, transfers 9106, pricing 9107, reconciliation 9108, receivables 9109, connect-runtime 9110 (a 9100 é do card-vault), organizations 9111, catalog 9112, saas-billing 9113, console-web 9114. Entradas antigas ganharam `dir:`; as sem código só reservam porta, fora de compose e bundles.
+- Próximo passo: revisar. Onde o código ainda está no repositório antigo, o serviço responde pela porta de lá até o código mudar.
+- Não fazer: não apontar `ext_authz` para a 9104 antes de o código sair do `platform-iam`. O teste `TestPollMerchantCodesTimeoutSaysWhatIsMissing` do `dev/cli` falha pelo timeout de 20ms e não lê o `services.yaml`.
