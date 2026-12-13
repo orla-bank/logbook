@@ -3,7 +3,7 @@ id: PLATFORM-7
 title: Temporal no Postgres via CloudNativePG e Kafka via Strimzi na célula
 product: platform
 type: chore
-status: review
+status: done
 priority: p1
 size: m
 tags: [infra]
@@ -13,16 +13,11 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: platform-7-cell-infra
-    front: ""
-    until: "2026-12-13T16:22-03:00"
 blocked_by: "Dúvida para o dono: Kafka da célula por Strimzi ou serviço gerenciado (a ADR 0037 deixa os dois)? E o card só escreve manifestos, sem aplicar nada na AWS?"
 reason: ""
 evidence: [https://github.com/orla-bank/deploy/pull/1]
 created: 2026-12-13
-updated: "2026-12-13T12:22-03:00"
+updated: "2026-12-13T12:26-03:00"
 ---
 
 ## Objetivo
