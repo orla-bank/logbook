@@ -3,7 +3,7 @@ id: CHANNEL-2
 title: Formato e carga do arquivo de BINs das bandeiras
 product: channel
 type: feature
-status: doing
+status: review
 priority: p1
 size: m
 tags: []
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:48-03:00"
 blocked_by: "Dúvida para o dono: quais bandeiras entram primeiro e onde está a especificação do arquivo de BINs de cada uma? Agente não tem o layout oficial"
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/channel-network/commit/dd7ebb3d56386ca50d81a31ebec9d2fe88b803b7]
 created: 2026-12-13
 updated: "2026-12-13T12:48-03:00"
 ---
