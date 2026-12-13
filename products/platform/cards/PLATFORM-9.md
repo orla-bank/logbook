@@ -42,3 +42,10 @@ Decidir se a autorização por RPC usa waypoint ou só a identidade do par de se
 - `docs/catalogs/security.md`
 
 ## Handoffs
+
+### 2026-12-13T12:43-03:00 · decisions-recorder · orchestrator
+- Feito: decisão do dono (2026-12-13, critério: a opção mais madura, profissional, escalável e segura) registrada. ADR 0036: waypoint por namespace e `AuthorizationPolicy` L7 por método de gRPC; `callers.md`, `security.md`, `07-platform.md` e `infra/SPEC.md` ajustados; questão movida para Respondidas.
+- Estado: docs atualizados e enviados à `main`; evidência: https://github.com/orla-bank/orla/commit/9efd0d7
+- Decisões: as do dono, sem reabrir.
+- Próximo passo: nenhum neste card; os cards de implementação seguem o que está nas ADRs e SPECs.
+- Não fazer: não reabrir a decisão.
