@@ -3,7 +3,7 @@ id: SAIL-3
 title: Classificar o emissor pela tabela card_bins no sail-acquiring
 product: sail
 type: feature
-status: doing
+status: review
 priority: p1
 size: m
 tags: [security]
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T17:55-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/sail-acquiring/commit/cb82f9abb262dd89137616252fbfbc1b0f7a1e05]
 created: 2026-12-13
 updated: "2026-12-13T13:55-03:00"
 ---
