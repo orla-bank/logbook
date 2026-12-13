@@ -1,9 +1,9 @@
 ---
 id: PLATFORM-8
-title: "Confirmar o REQ-ORG-021 e os códigos de erro das dependências entre produtos"
+title: Confirmar o REQ-ORG-021 e os códigos de erro das dependências entre produtos
 product: platform
 type: decision
-status: ready
+status: doing
 priority: p1
 size: s
 tags: [needs-decision]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: decisions-recorder
+    front: ""
+    until: "2026-12-13T16:42-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:42-03:00"
 ---
 
 ## Objetivo
