@@ -3,7 +3,7 @@ id: OCEAN-2
 title: Renomear e criar os repositórios no orla-bank no padrão produto-servico
 product: ocean
 type: chore
-status: doing
+status: review
 priority: p0
 size: s
 tags: []
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T15:50-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orgs/orla-bank/repositories]
 created: 2026-12-13
 updated: "2026-12-13T11:50-03:00"
 ---
