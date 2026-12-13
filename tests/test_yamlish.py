@@ -38,6 +38,19 @@ class YamlishTest(unittest.TestCase):
         }
         self.assertEqual(yamlish.loads(yamlish.dumps(data, ["id"])), data)
 
+    def test_roundtrips_url_list_items(self):
+        url = "https://github.com/orla-bank/x/pull/1?a=1&b=2#frag"
+        data = {"evidence": [url, "https://github.com/orla-bank/y/pull/2"]}
+        text = yamlish.dumps(data, [])
+        self.assertEqual(text, "evidence: [%s, https://github.com/orla-bank/y/pull/2]\n" % url)
+        self.assertEqual(yamlish.loads(text), data)
+
+    def test_rejects_list_items_that_cannot_be_plain(self):
+        for bad in ["", " a", "a,b", "[a]", '"a', "{a"]:
+            with self.subTest(bad=bad):
+                with self.assertRaises(yamlish.YamlishError):
+                    yamlish.dumps({"x": [bad]}, [])
+
     def test_rejects_nested_map(self):
         with self.assertRaises(yamlish.YamlishError) as ctx:
             yamlish.loads("a:\n  b: c")

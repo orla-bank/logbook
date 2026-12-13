@@ -123,10 +123,18 @@ def _format_scalar(value) -> str:
 
 
 def _format_list_item(value) -> str:
-    text = _format_scalar(value)
-    if text.startswith('"'):
+    if not isinstance(value, str):
+        raise YamlishError("only string scalars are supported")
+    if "\n" in value or "\r" in value:
+        raise YamlishError("line breaks are not supported")
+    if (
+        value == ""
+        or value != value.strip()
+        or any(ch in value for ch in ",[]")
+        or value[0] in "\"{|>&*!'"
+    ):
         raise YamlishError("list items must be plain scalars")
-    return text
+    return value
 
 
 def dumps(data: dict, key_order: list) -> str:

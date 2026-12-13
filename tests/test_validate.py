@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 from tools.lb.board import Board
+from tools.lb.card import Card
 from tools.lb.validate import Issue, claim_alive, validate_board
 
 FIXTURE = Path(__file__).parent / "fixtures" / "board"
@@ -250,6 +251,26 @@ class StaticValidationTest(BoardTestCase):
     def test_rejects_updated_without_timezone(self):
         self.patch("PLATFORM-001", 'updated: "2026-12-13T10:00:00-03:00"', 'updated: "2026-12-13T10:00:00"')
         self.assertRejects("PLATFORM-001", "updated")
+
+    def test_accepts_created_as_date(self):
+        self.patch("PLATFORM-001", 'created: "2026-12-13T10:00:00-03:00"', "created: 2026-12-13")
+        self.assertEqual(self.issues(), [])
+
+    def test_rejects_created_as_naive_datetime(self):
+        self.patch("PLATFORM-001", 'created: "2026-12-13T10:00:00-03:00"', 'created: "2026-12-13T10:00"')
+        self.assertRejects("PLATFORM-001", "created")
+
+    def test_rejects_created_as_invalid_date(self):
+        self.patch("PLATFORM-001", 'created: "2026-12-13T10:00:00-03:00"', "created: 2026-13-45")
+        self.assertRejects("PLATFORM-001", "created")
+
+    def test_card_with_url_evidence_survives_a_round_trip(self):
+        url = "https://github.com/orla-bank/x/pull/1?a=1&b=2#frag"
+        self.patch("KEEL-003", "pull/1]", "pull/1, %s]" % url)
+        card = Board.load(self.root).cards["KEEL-003"]
+        again = Card.parse_text(card.to_text(), card.path)
+        self.assertEqual(again.meta["evidence"][1], url)
+        self.assertEqual(again.meta, card.meta)
 
     def test_rejects_claims_mixing_whole_card_and_front(self):
         self.patch(

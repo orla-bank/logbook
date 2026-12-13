@@ -47,6 +47,16 @@ def check_timestamp(value) -> Optional[str]:
     return None
 
 
+def check_created(value) -> Optional[str]:
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value)):
+        try:
+            datetime.strptime(str(value), "%Y-%m-%d")
+            return None
+        except ValueError:
+            return "is not a valid date: %r" % (value,)
+    return check_timestamp(value)
+
+
 def claim_alive(claim: dict, now: datetime) -> bool:
     try:
         until = parse_timestamp(str(claim.get("until", "")))
@@ -57,7 +67,7 @@ def claim_alive(claim: dict, now: datetime) -> bool:
     return until > now
 
 
-def as_list(value) -> list:
+def to_list(value) -> list:
     if isinstance(value, list):
         return value
     if value in ("", None):
@@ -65,7 +75,7 @@ def as_list(value) -> list:
     return [value]
 
 
-def path_overlaps(first: str, second: str) -> bool:
+def check_paths_overlap(first: str, second: str) -> bool:
     left = first.strip("/")
     right = second.strip("/")
     return left == right or left.startswith(right + "/") or right.startswith(left + "/")
@@ -143,7 +153,7 @@ class Validator:
         for field, values in allowed.items():
             if str(meta.get(field, "")) not in values:
                 self.error(card_id, field, "%s must be one of %s" % (field, ", ".join(v for v in values if v)))
-        for tag in as_list(meta.get("tags")):
+        for tag in to_list(meta.get("tags")):
             if tag not in TAGS:
                 self.error(card_id, "tags", "unknown tag %r" % (tag,))
 
@@ -155,10 +165,10 @@ class Validator:
         if product.slug == WIDE_PRODUCT:
             for other in self.board.products.values():
                 allowed |= set(other.repos)
-        for repo in as_list(meta.get("repos")):
+        for repo in to_list(meta.get("repos")):
             if repo not in allowed:
                 self.error(card_id, "repos", "repo %r does not belong to %s or to the shared repos" % (repo, product.slug))
-        for module in as_list(meta.get("modules")):
+        for module in to_list(meta.get("modules")):
             if module not in product.modules:
                 self.error(card_id, "modules", "module %r does not belong to %s" % (module, product.slug))
 
@@ -172,13 +182,13 @@ class Validator:
                 self.error(card_id, "epic", "epic %s does not exist" % epic)
             elif target.meta.get("type") != "epic":
                 self.error(card_id, "epic", "%s is not a card of type epic" % epic)
-        for dependency in as_list(meta.get("depends_on")):
+        for dependency in to_list(meta.get("depends_on")):
             if dependency not in self.board.cards:
                 self.error(card_id, "depends_on", "dependency %s does not exist" % dependency)
 
     def check_timestamps(self, card_id: str, meta: dict) -> None:
-        for field in ("created", "updated"):
-            problem = check_timestamp(meta.get(field, ""))
+        for field, check in (("created", check_created), ("updated", check_timestamp)):
+            problem = check(meta.get(field, ""))
             if problem:
                 self.error(card_id, field, "%s %s" % (field, problem))
 
@@ -217,14 +227,14 @@ class Validator:
                     continue
                 for left in first.files:
                     for right in second.files:
-                        if path_overlaps(left, right):
+                        if check_paths_overlap(left, right):
                             self.error(
                                 card_id, "frentes",
                                 "%s and %s overlap on %s / %s without depending on each other" % (first.id, second.id, left, right),
                             )
 
     def check_claims(self, card_id: str, meta: dict, fronts: dict) -> None:
-        claims = as_list(meta.get("claims"))
+        claims = to_list(meta.get("claims"))
         whole = False
         partial = False
         for claim in claims:
@@ -260,8 +270,8 @@ class Validator:
         meta = card.meta
         status = meta.get("status")
         items = card.acceptance_items()
-        claims = as_list(meta.get("claims"))
-        evidence = as_list(meta.get("evidence"))
+        claims = to_list(meta.get("claims"))
+        evidence = to_list(meta.get("evidence"))
         if status == "ready" and not items:
             self.error(card_id, "acceptance", "a ready card needs at least one acceptance criterion")
         if status == "doing" and not claims:
