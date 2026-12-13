@@ -53,7 +53,7 @@ Ter o primeiro corte do runtime do Connect em Go: os seis recursos, a execução
 ### F1 · Contratos no apis
 - arquivos: apis/orla/connect
 - depende de: —
-- [ ] feito
+- [x] feito
 
 ### F2 · Recursos, persistência e API
 - arquivos: services/connect-runtime/cmd, services/connect-runtime/api, services/connect-runtime/internal/catalog, services/connect-runtime/db
