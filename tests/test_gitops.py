@@ -157,6 +157,52 @@ class GitWriteTest(unittest.TestCase):
         with self.assertRaises(GitError):
             run_write(self.a, self.create_card("Journal"), sleep=skip_sleep)
 
+    def test_refuses_to_overwrite_untracked_file(self):
+        run_write(self.b, self.create_card("Journal"), sleep=skip_sleep)
+        draft = self.a / "products" / "keel" / "cards" / "KEEL-4.md"
+        draft.write_text("rascunho\n", encoding="utf-8")
+        with self.assertRaises(GitError) as raised:
+            run_write(self.a, self.create_card("Outro"), sleep=skip_sleep)
+        self.assertIn("products/keel/cards/KEEL-4.md", str(raised.exception))
+        self.assertEqual(draft.read_text(encoding="utf-8"), "rascunho\n")
+
+    def test_push_failure_is_not_retried(self):
+        run_git(self.a, "remote", "set-url", "--push", "origin", str(self.tmp / "missing.git"))
+        calls = []
+
+        def mutate(board: Board):
+            calls.append(1)
+            return self.create_card("Journal")(board)
+
+        with self.assertRaises(GitError) as raised:
+            run_write(self.a, mutate, sleep=skip_sleep)
+        self.assertEqual(len(calls), 1)
+        self.assertIn("missing.git", str(raised.exception))
+        self.assertEqual(run_git(self.a, "rev-parse", "HEAD"), run_git(self.a, "rev-parse", "origin/main"))
+
+    def test_keeps_tracked_edit_made_during_retry(self):
+        hook = self.remote / "hooks" / "pre-receive"
+        hook.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+        hook.chmod(0o755)
+        card = self.a / "products" / "keel" / "cards" / "KEEL-1.md"
+
+        def edit_tracked():
+            card.write_text(card.read_text(encoding="utf-8") + "\neditado\n", encoding="utf-8")
+
+        with self.assertRaises(GitError) as raised:
+            run_write(self.a, self.create_card("Journal"), sleep=edit_tracked)
+        self.assertIn("working tree suja", str(raised.exception))
+        self.assertIn("editado", card.read_text(encoding="utf-8"))
+
+    def test_restores_paths_when_commit_fails(self):
+        hook = self.a / ".git" / "hooks" / "pre-commit"
+        hook.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+        hook.chmod(0o755)
+        with self.assertRaises(GitError):
+            run_write(self.a, self.create_card("Journal"), sleep=skip_sleep)
+        self.assertFalse((self.a / "products" / "keel" / "cards" / "KEEL-4.md").exists())
+        self.assertEqual(run_git(self.a, "status", "--porcelain"), "")
+
     def test_gives_up_after_attempts(self):
         hook = self.remote / "hooks" / "pre-receive"
         hook.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
@@ -171,6 +217,7 @@ class GitWriteTest(unittest.TestCase):
         with self.assertRaises(GitError) as raised:
             run_write(self.a, mutate, sleep=lambda: sleeps.append(1))
         self.assertIn("5", str(raised.exception))
+        self.assertIn("pre-receive", str(raised.exception))
         self.assertEqual(len(calls), 5)
         self.assertEqual(len(sleeps), 4)
         self.assertEqual(run_git(self.a, "rev-parse", "HEAD"), run_git(self.a, "rev-parse", "origin/main"))
