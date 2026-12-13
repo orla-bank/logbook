@@ -31,12 +31,12 @@ Subir na célula o Temporal sobre Postgres e o Kafka pelo Strimzi.
 
 ## Critério de aceite
 
-- [ ] Kafka da célula pelo operador Strimzi, sem dependência de serviço gerenciado de nuvem (a Orla é multi-cloud e roda onde o cliente quiser)
-- [ ] No ambiente local, o mais simples: Redpanda em um container, como hoje
-- [ ] Cluster CloudNativePG para o Temporal, com backup para armazenamento de objetos configurável por nuvem
-- [ ] Temporal apontando para esse Postgres
-- [ ] Só manifestos e valores no `deploy` e no `infra`; nada aplicado em conta de nuvem
-- [ ] ADR 0037 atualizada: Strimzi na célula, Redpanda só no local
+- [x] Kafka da célula pelo operador Strimzi, sem dependência de serviço gerenciado de nuvem (a Orla é multi-cloud e roda onde o cliente quiser)
+- [x] No ambiente local, o mais simples: Redpanda em um container, como hoje
+- [x] Cluster CloudNativePG para o Temporal, com backup para armazenamento de objetos configurável por nuvem
+- [x] Temporal apontando para esse Postgres
+- [x] Só manifestos e valores no `deploy` e no `infra`; nada aplicado em conta de nuvem
+- [x] ADR 0037 atualizada: Strimzi na célula, Redpanda só no local
 
 ## Contexto
 
