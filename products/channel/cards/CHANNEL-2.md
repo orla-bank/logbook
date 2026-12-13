@@ -3,7 +3,7 @@ id: CHANNEL-2
 title: Formato e carga do arquivo de BINs das bandeiras
 product: channel
 type: feature
-status: blocked
+status: ready
 priority: p1
 size: m
 tags: []
@@ -17,7 +17,7 @@ blocked_by: "Dúvida para o dono: quais bandeiras entram primeiro e onde está a
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T19:00-03:00"
+updated: "2026-12-13T12:11-03:00"
 ---
 
 ## Objetivo
