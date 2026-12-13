@@ -1,9 +1,9 @@
 ---
 id: SAIL-3
-title: "Classificar o emissor pela tabela card_bins no sail-acquiring"
+title: Classificar o emissor pela tabela card_bins no sail-acquiring
 product: sail
 type: feature
-status: ready
+status: doing
 priority: p1
 size: m
 tags: [security]
@@ -13,11 +13,16 @@ legacy: [acquiring]
 epic: ""
 depends_on: [SAIL-2, CHANNEL-2]
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: sail-3-bin-table
+    front: ""
+    until: "2026-12-13T17:34-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T13:34-03:00"
 ---
 
 ## Objetivo
