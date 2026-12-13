@@ -3,7 +3,7 @@ id: RUDDER-2
 title: Como o compliance revela o documento sem o Orla Beacon
 product: rudder
 type: decision
-status: ready
+status: doing
 priority: p2
 size: s
 tags: [regulatory]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: decisions-recorder
+    front: ""
+    until: "2026-12-13T16:46-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T12:44-03:00"
+updated: "2026-12-13T12:46-03:00"
 ---
 
 ## Objetivo
