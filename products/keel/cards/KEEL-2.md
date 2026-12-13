@@ -3,7 +3,7 @@ id: KEEL-2
 title: "Piloto: keel-ledger no padrão único, sem hexagonal"
 product: keel
 type: migration
-status: doing
+status: ready
 priority: p1
 size: l
 tags: [migration, money, tenancy]
@@ -13,11 +13,6 @@ legacy: [ledger]
 epic: ""
 depends_on: [PLATFORM-3]
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: keel-2-ledger-pilot
-    front: F1
-    until: "2026-12-13T17:40-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
