@@ -17,7 +17,7 @@ claims:
   - by: orchestrator
     session: connect-3-runtime
     front: F4
-    until: "2026-12-13T16:31-03:00"
+    until: "2026-12-13T16:44-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
@@ -87,3 +87,11 @@ Ter o primeiro corte do runtime do Connect em Go: os seis recursos, a execução
 - Próximo passo: F3 (`internal/runtime`) e F4 (`internal/egress`) pelas costuras da nota `connect-3-f2-seams.md` da pasta de notas da sessão.
 - Não fazer: não versionar `go.work` nem pôr `replace` no `go.mod`.
 - Perguntas: (1) backend real do segredo (Vault ou External Secrets) e rotação da chave; (2) códigos de erro novos fora do catálogo: `CONNECTOR_VERSION_IMMUTABLE`, `CONNECTOR_CAPABILITY_MISSING`, `CONNECTION_PROVIDER_MISMATCH`, `BINDING_ALREADY_EXISTS`, `EXECUTION_TRANSITION_NOT_ALLOWED`; (3) como o Go consome o `gen/go` do apis, que não é versionado; (4) papel do relay do outbox que lê além da RLS; (5) `posture` e `sync_budget_ms` ficam para o CONNECT-2.
+
+### 2026-12-13T12:44-03:00 · connect-3-runtime · orchestrator · F4
+- Feito: F3 e F4. F3 (`internal/runtime`, `internal/runtime/expr`): Invoke e ResolveExecution com conector declarativo HTTP, desfechos SUCCEEDED, FAILED, PENDING e UNKNOWN por CEL (cel-go, limite de custo 10.000, 50 ms, 2.048 caracteres), `idempotency_key` exigida em command, mesma chave nunca reenvia, `UNKNOWN` fecha só por `resolve_unknown`, entrada e saída mascaradas. F4 (`internal/egress`): `allowedHosts` obrigatório, bloqueio de host privado e de metadados de nuvem no dial, redirect revalidado (POST não segue), credencial aplicada só no egress e retirada em redirect para outro host, circuit breaker por (tenant, conexão). `internal/tenancy` virou `internal/interimtenancy` até a `orla-go` (PLATFORM-14). Teste de ponta a ponta em `e2e/` contra o simulador real (`POST /bureau/queries`): sucesso e recusa.
+- Estado: branch `feat/connect-3-runtime`, commits a3db9bd, b4369cd, 2a26687 e ddf986e. `go test -race ./...` verde nos 8 pacotes; `go test -race -tags e2e ./e2e/...` verde. Push para `main` aguarda a aprovação do dono nesta sessão.
+- Decisões: erro de egress antes do envio vira FAILED com o código; erro depois do envio (timeout, reset, redirect recusado) vira UNKNOWN. Template que não monta é FAILED sem tentativa. Condição CEL com erro conta como falsa. Metadados de nuvem bloqueados mesmo com `WithAllowPrivateNetworks` (só local).
+- Próximo passo: timeout de ponta a ponta quando o card do `sandbox-simulator` der o cenário de espera; `go.work` local até o PLATFORM-15.
+- Não fazer: não repetir POST sem idempotência; não reenviar em UNKNOWN.
+- Perguntas: (1) execução que cai entre `Start` e `Finish` fica em SENDING sem quem a feche; (2) o `resolve_unknown` só vê a entrada mascarada; (3) redirect ainda segue em DELETE; (4) SPEC diz `CIRCUIT_OPEN`, o catálogo diz `CONNECTION_CIRCUIT_OPEN`.
