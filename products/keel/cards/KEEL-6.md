@@ -40,3 +40,10 @@ Decidir a ADR Proposed da dívida de tarifa quando a conta não tem saldo.
 - `services/keel-pricing/docs/adr/0007-divida-de-tarifa-sem-saldo.md`
 
 ## Handoffs
+
+### 2026-12-13T12:45-03:00 · decisions-recorder · orchestrator
+- Feito: decisão do dono (2026-12-13, critério: a opção mais madura, profissional, escalável e segura) registrada. ADR 0007 do `pricing` Accepted; o ponto aberto (dívida no encerramento) ficou na opção mais segura: dívida aberta bloqueia o encerramento e não é baixada.
+- Estado: docs atualizados e enviados à `main`; evidência: https://github.com/orla-bank/keel-pricing/commit/cb967c1
+- Decisões: as do dono, sem reabrir.
+- Próximo passo: nenhum neste card; os cards de implementação seguem o que está nas ADRs e SPECs.
+- Não fazer: não reabrir a decisão.
