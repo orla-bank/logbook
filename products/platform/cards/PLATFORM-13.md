@@ -43,3 +43,10 @@ Decidir se o `card-vault` espera o CVV da venda on-us cifrado sob a chave de zon
 - Relacionado: PLATFORM-10 (aprovação PCI dos dois domínios)
 
 ## Handoffs
+
+### 2026-12-13T12:44-03:00 · decisions-recorder · orchestrator
+- Feito: decisão do dono (2026-12-13, critério: a opção mais madura, profissional, escalável e segura) registrada. ADR 0021 do `acquiring`: no on-us, PIN e CVV sob a chave de zona on-us do tenant; o `card-vault` traduz zona → chave do emissor dentro do HSM (REQ-HSM-022, `platform-card-vault` cfcf871).
+- Estado: docs atualizados e enviados à `main`; evidência: https://github.com/orla-bank/sail-acquiring/commit/f3730b7
+- Decisões: as do dono, sem reabrir.
+- Próximo passo: nenhum neste card; os cards de implementação seguem o que está nas ADRs e SPECs.
+- Não fazer: não reabrir a decisão.
