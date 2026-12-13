@@ -6,7 +6,7 @@ type: decision
 status: doing
 priority: p2
 size: s
-tags: [needs-decision, tenancy]
+tags: [tenancy]
 repos: [platform-organizations]
 modules: [organizations]
 legacy: []
@@ -31,9 +31,9 @@ Decidir se o Environment guarda um fuso e quem o usa (fechamento, cobrança peri
 
 ## Critério de aceite
 
-- [ ] Decisão tomada pelo dono do projeto
-- [ ] ADR registrada como Accepted, ou a Proposed atualizada
-- [ ] Cards que dependem dela ajustados
+- [x] Decisão tomada pelo dono do projeto
+- [x] ADR registrada como Accepted, ou a Proposed atualizada
+- [x] Cards que dependem dela ajustados
 
 ## Contexto
 
