@@ -137,6 +137,7 @@ A frente no cabeçalho é opcional. Os cinco campos são obrigatórios.
 - O claim vale para o card inteiro (sem `front`) ou para uma frente. Os dois tipos não convivem no mesmo card.
 - O prazo padrão é de 4 horas. Cada handoff renova os claims vivos de quem o escreve.
 - Claim vencido equivale a claim livre: quem pega remove o velho no mesmo commit. Um card em `doing` com todos os claims vencidos aparece como "parado" e é oferecido de novo.
+- O dono do claim é o par `by` e `session`. Várias sessões com o mesmo login (o orquestrador, por exemplo) não tomam o claim vivo umas das outras, e o handoff de cada sessão sai com a frente do claim dela. Passe sempre `SESSION=`.
 - A disputa é resolvida pelo push. Quem chega primeiro fica com o card, e o segundo recebe a recusa no `make take`.
 
 ## 7. O que pegar (`next`)
@@ -157,7 +158,7 @@ Sem o `make`, que é o caminho válido para quem edita direto:
 4. Faça o commit e o push.
 5. Se o push for recusado: `git pull --rebase`. Se houver conflito no mesmo card, confira se alguém pegou o card antes de você e refaça a edição por cima.
 
-O CI roda o `make check` com a comparação contra a versão anterior: handoff só se acrescenta, as transições seguem a seção 3, e nenhum card é apagado.
+O CI roda o `make check` commit a commit, cada um contra o anterior: handoff só se acrescenta, as transições seguem a seção 3, e nenhum card é apagado.
 
 ## 9. A página é pública
 

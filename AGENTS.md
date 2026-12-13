@@ -20,7 +20,8 @@ Saia quando o contexto estiver perto do limite, quando a frente acabar, quando t
 
 1. Escreva o handoff num arquivo com os cinco campos (modelo em `templates/handoff.md`, sem o cabeçalho, que o comando monta) e rode `make handoff ID=<ID> BODY=<arquivo> WHO=<login> SESSION=<id>`.
 2. Depois, conforme o caso:
-   - frente ou card entregue com PR: `make move ID=<ID> S=review EV=<url do PR>`;
+   - frente entregue: marque `- [x] feito` na frente, faça commit e push do card, e rode `make release ID=<ID> F=<frente>`; o card continua em `doing` para as outras frentes;
+   - card inteiro entregue com PR: `make move ID=<ID> S=review EV=<url do PR>`;
    - travou por algo de fora: `make move ID=<ID> S=blocked B="<o que falta>"`;
    - vai parar sem terminar e sem handoff de continuação: `make release ID=<ID> [F=<frente>]`.
 

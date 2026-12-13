@@ -102,6 +102,10 @@ def check_other_target(claim: dict, target: str) -> bool:
     return bool(front) and bool(target) and front != target
 
 
+def check_own_claim(claim: dict, who: str, session: str) -> bool:
+    return str(claim.get("by", "")) == who and str(claim.get("session", "")) == session
+
+
 def take(board: Board, id: str, who: str, session: str, front: Optional[str] = None,
          hours: int = CLAIM_HOURS, now: Optional[datetime] = None) -> list:
     check_now(now)
@@ -114,13 +118,13 @@ def take(board: Board, id: str, who: str, session: str, front: Optional[str] = N
     target = front or ""
     live = [claim for claim in read_claims(card) if claim_alive(claim, now)]
     for claim in live:
-        if str(claim.get("by", "")) == who:
+        if check_own_claim(claim, who, session):
             continue
         other = read_front(claim)
         if other == target or not other or not target:
             raise CommandError("%s já pego por %s até %s" % (id, claim.get("by", ""), claim.get("until", "")))
     after = copy_card(card)
-    kept = [claim for claim in live if str(claim.get("by", "")) != who or check_other_target(claim, target)]
+    kept = [claim for claim in live if not check_own_claim(claim, who, session) or check_other_target(claim, target)]
     kept.append({"by": who, "session": session, "front": target, "until": format_moment(now + timedelta(hours=hours))})
     set_claims(after, kept)
     after.meta["status"] = "doing"
@@ -166,7 +170,7 @@ def handoff(board: Board, id: str, who: str, session: str, body: str, now: Optio
     check_now(now)
     card = find_card(board, id)
     claims = read_claims(card)
-    mine = [claim for claim in claims if str(claim.get("by", "")) == who]
+    mine = [claim for claim in claims if check_own_claim(claim, who, session)]
     fronts = [read_front(claim) for claim in mine if read_front(claim) and claim_alive(claim, now)]
     parts = [format_moment(now), session, who] + fronts[:1]
     entry = "### " + " · ".join(parts) + "\n" + body.strip("\n")
@@ -181,7 +185,7 @@ def handoff(board: Board, id: str, who: str, session: str, body: str, now: Optio
         raise CommandError("handoff sem os campos: %s" % ", ".join(missing))
     until = format_moment(now + timedelta(hours=CLAIM_HOURS))
     renewed = [
-        dict(claim, until=until) if str(claim.get("by", "")) == who and claim_alive(claim, now) else claim
+        dict(claim, until=until) if check_own_claim(claim, who, session) and claim_alive(claim, now) else claim
         for claim in claims
     ]
     set_claims(after, renewed)

@@ -26,6 +26,10 @@ make setup                         # instala o pre-commit com o make check
 
 Os comandos de escrita fazem o commit e o push direto na `main`, e só rodam a partir dela. Também dá para editar o markdown à mão: veja a seção 8 do [CONVENTIONS.md](CONVENTIONS.md).
 
+## Publicação
+
+O repositório é público, e o Pages está em Settings → Pages → Source: "GitHub Actions". O job `pages` do CI publica o `_site/` a cada push na `main`.
+
 ## Desenvolvimento
 
 `make test` roda os testes. O código fica em `tools/lb/`, só com a biblioteca padrão do Python.

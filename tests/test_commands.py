@@ -307,11 +307,26 @@ class NextTest(CommandsTestCase):
         self.assertNotIn("KEEL-2", ids)
 
 
+class SessionClaimTest(CommandsTestCase):
+    def test_same_login_other_session_cannot_take_live_front(self):
+        board = self.load()
+        take(board, "KEEL-2", "l-furquim", "sA", front="F2", now=NOW)
+        with self.assertRaises(CommandError):
+            take(board, "KEEL-2", "l-furquim", "sC", front="F2", now=NOW)
+
+    def test_handoff_uses_front_of_own_session(self):
+        board = self.load()
+        take(board, "KEEL-2", "l-furquim", "sB", front="F2", now=NOW)
+        handoff(board, "KEEL-2", "l-furquim", "sB", HANDOFF_BODY, now=NOW)
+        last = board.cards["KEEL-2"].handoffs()[-1]
+        self.assertEqual((last.session, last.front), ("sB", "F2"))
+
+
 class BriefTest(CommandsTestCase):
     def test_brief_keeps_last_handoff_per_front(self):
         (self.root / "products" / "keel" / "BRIEF.md").write_text("# Keel\n", encoding="utf-8")
         board = self.load()
-        handoff(board, "KEEL-2", "orchestrator", "local_cd34", HANDOFF_BODY.replace("estorno.", "F1 de novo."), now=NOW)
+        handoff(board, "KEEL-2", "orchestrator", "local_ab12", HANDOFF_BODY.replace("estorno.", "F1 de novo."), now=NOW)
         handoff(board, "KEEL-2", "l-furquim", "s9", HANDOFF_BODY.replace("estorno.", "geral."), now=NOW)
         take(board, "KEEL-2", "l-furquim", "s9", front="F2", now=NOW)
         handoff(board, "KEEL-2", "l-furquim", "s9", HANDOFF_BODY.replace("estorno.", "F2."), now=NOW)
