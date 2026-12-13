@@ -3,7 +3,7 @@ id: CORAL-3
 title: Produto de crédito configurável pelo tenant
 product: coral
 type: decision
-status: review
+status: done
 priority: p2
 size: s
 tags: [money, regulatory]
@@ -13,11 +13,6 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: decisions-recorder
-    front: ""
-    until: "2026-12-13T16:46-03:00"
 blocked_by: ""
 reason: ""
 evidence: [https://github.com/orla-bank/coral-credit/commit/d812a88]
