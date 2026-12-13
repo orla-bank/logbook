@@ -41,3 +41,10 @@ Confirmar se o `card-vault` pode ter as chaves do adquirente e do emissor no mes
 - `services/sail-acquiring/docs/adr/0021-emissor-pela-tabela-de-bins-e-coral-opcional.md`
 
 ## Handoffs
+
+### 2026-12-13T12:43-03:00 · decisions-recorder · orchestrator
+- Feito: decisão do dono (2026-12-13, critério: a opção mais madura, profissional, escalável e segura) registrada. ADR 0040 e ADR 0006: `card-vault` com um código e duas instâncias por domínio de chave (credenciador e emissor), cada uma com partição de HSM, hierarquia de chaves, service account e NetworkPolicy próprias; REQ-HSM-021 no `card-vault` (cfcf871) e REQ-ORG-022 reescrito no `organizations` (b67caf6).
+- Estado: docs atualizados e enviados à `main`; evidência: https://github.com/orla-bank/orla/commit/4e316c0
+- Decisões: as do dono, sem reabrir.
+- Próximo passo: nenhum neste card; os cards de implementação seguem o que está nas ADRs e SPECs.
+- Não fazer: não reabrir a decisão.
