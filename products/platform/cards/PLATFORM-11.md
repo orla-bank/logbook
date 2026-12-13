@@ -1,9 +1,9 @@
 ---
 id: PLATFORM-11
-title: "Fuso horário do Environment"
+title: Fuso horário do Environment
 product: platform
 type: decision
-status: ready
+status: doing
 priority: p2
 size: s
 tags: [needs-decision, tenancy]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: decisions-recorder
+    front: ""
+    until: "2026-12-13T16:45-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:45-03:00"
 ---
 
 ## Objetivo
