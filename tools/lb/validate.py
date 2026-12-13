@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import Optional
 
 from .board import Board
@@ -304,3 +306,80 @@ class Validator:
 
 def validate_board(board: Board, now: datetime) -> list:
     return Validator(board, now).run()
+
+
+ALLOWED_TRANSITIONS = {
+    ("backlog", "ready"), ("ready", "doing"), ("doing", "review"), ("review", "done"),
+    ("review", "doing"), ("doing", "ready"),
+    ("blocked", "doing"), ("doing", "blocked"), ("blocked", "ready"), ("ready", "blocked"),
+}
+
+
+def validate_change(before: Optional[Card], after: Optional[Card]) -> list:
+    if before is None:
+        return []
+    card_id = str(before.meta.get("id") or before.path.stem)
+    if after is None:
+        return [Issue("error", card_id, "file", "a card cannot be deleted; cancel it instead")]
+    issues: list = []
+    for field in ("id", "product"):
+        if before.meta.get(field) != after.meta.get(field):
+            issues.append(Issue(
+                "error", card_id, field,
+                "%s cannot change: %r became %r" % (field, before.meta.get(field), after.meta.get(field)),
+            ))
+    old_status = str(before.meta.get("status", ""))
+    new_status = str(after.meta.get("status", ""))
+    if old_status != new_status and new_status != "cancelled" and (old_status, new_status) not in ALLOWED_TRANSITIONS:
+        issues.append(Issue("error", card_id, "status", "status cannot go from %s to %s" % (old_status, new_status)))
+    issues.extend(check_handoff_history(card_id, before, after))
+    return issues
+
+
+def check_handoff_history(card_id: str, before: Card, after: Card) -> list:
+    try:
+        old = [handoff.raw for handoff in before.handoffs()]
+        new = [handoff.raw for handoff in after.handoffs()]
+    except CardFormatError:
+        return []
+    if new[:len(old)] != old:
+        return [Issue("error", card_id, "handoffs", "old handoffs must stay unchanged and in order; add new ones only at the end")]
+    return []
+
+
+def run_git(repo_root: Path, *args: str) -> str:
+    result = subprocess.run(["git", *args], cwd=str(repo_root), check=True, capture_output=True, text=True)
+    return result.stdout
+
+
+def is_card_path(path: str) -> bool:
+    parts = path.split("/")
+    return len(parts) == 4 and parts[0] == "products" and parts[2] == "cards" and parts[3].endswith(".md")
+
+
+def validate_against_ref(board: Board, repo_root: Path, base_ref: str) -> list:
+    repo_root = Path(repo_root)
+    listing = run_git(repo_root, "diff", "--name-status", "--no-renames", "--diff-filter=ACDMR", base_ref, "--", "products")
+    issues: list = []
+    for line in listing.splitlines():
+        status, _, path = line.partition("\t")
+        if not is_card_path(path):
+            continue
+        card_id = Path(path).stem
+        if status.startswith("A"):
+            continue
+        try:
+            old_text = run_git(repo_root, "show", "%s:%s" % (base_ref, path))
+            before = Card.parse_text(old_text, repo_root / path)
+        except (subprocess.CalledProcessError, CardFormatError) as error:
+            issues.append(Issue("error", card_id, "file", "cannot read the previous version of %s: %s" % (path, error)))
+            continue
+        card_id = str(before.meta.get("id") or card_id)
+        after = None
+        if (repo_root / path).exists():
+            target = (repo_root / path).resolve()
+            after = next((c for c in board.cards.values() if c.path.resolve() == target), None)
+            if after is None:
+                continue
+        issues.extend(validate_change(before, after))
+    return issues
