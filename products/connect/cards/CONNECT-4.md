@@ -1,9 +1,9 @@
 ---
 id: CONNECT-4
-title: "Corrigir as lacunas do primeiro corte do runtime do Connect"
+title: Corrigir as lacunas do primeiro corte do runtime do Connect
 product: connect
 type: bug
-status: ready
+status: doing
 priority: p1
 size: m
 tags: [security]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: connect-4-fixes
+    front: ""
+    until: "2026-12-13T17:34-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T23:30-03:00"
+created: 2026-12-13
+updated: "2026-12-13T13:34-03:00"
 ---
 
 ## Objetivo
