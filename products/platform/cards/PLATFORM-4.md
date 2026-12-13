@@ -3,7 +3,7 @@ id: PLATFORM-4
 title: Dar uma porta própria a cada serviço dividido no dev/services.yaml
 product: platform
 type: chore
-status: review
+status: doing
 priority: p0
 size: s
 tags: []
