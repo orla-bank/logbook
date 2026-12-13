@@ -17,12 +17,12 @@ claims:
   - by: orchestrator
     session: platform-7-cell-infra
     front: ""
-    until: "2026-12-13T16:19-03:00"
+    until: "2026-12-13T16:22-03:00"
 blocked_by: "Dúvida para o dono: Kafka da célula por Strimzi ou serviço gerenciado (a ADR 0037 deixa os dois)? E o card só escreve manifestos, sem aplicar nada na AWS?"
 reason: ""
 evidence: [https://github.com/orla-bank/deploy/pull/1]
 created: 2026-12-13
-updated: "2026-12-13T12:19-03:00"
+updated: "2026-12-13T12:22-03:00"
 ---
 
 ## Objetivo
@@ -52,3 +52,10 @@ Subir na célula o Temporal sobre Postgres e o Kafka pelo Strimzi.
 - Decisões: Strimzi sem opção gerenciada (dono, 13/12); `deploy` não tinha manifestos, então segue a estrutura planejada no README e nas ADRs 0001 e 0002; backup pelo plugin Barman Cloud, com o `spec.configuration` por célula; `numHistoryShards: 512` (não muda depois do primeiro deploy).
 - Próximo passo: com `helm` disponível, rodar `helm template` e `kubeconform` no `charts/orla-cell` e no chart do Temporal com os values das duas células.
 - Não fazer: não aplicar em cluster ou nuvem. Ficaram de fora Apicurio, autenticação no Kafka, criação de tópicos, alertas, buckets e identidades no `infra`, e as citações a Kafka gerenciado em `docs/adr/README.md`, ADR 0019 e 07-platform.
+
+### 2026-12-13T12:22-03:00 · platform-7-cell-infra · orchestrator
+- Feito: orla-bank/orla#1 agora também alinha o índice das ADRs, a ADR 0019, o 07-platform e o glossário ao Strimzi na célula.
+- Estado: em review, com deploy#1, infra#1 e orla#1. Links relativos conferidos com um script próprio (a raiz não tem um): 3 quebrados já existentes, em `00-overview.md`, `02-domains.md` e `SPEC.template.md`.
+- Decisões: o nome do arquivo da ADR 0037 não mudou, para não quebrar links.
+- Próximo passo: review dos três PRs; `helm template` e `kubeconform` seguem sem rodar (ver o handoff anterior).
+- Não fazer: não tratar as citações a MSK Connect como Kafka gerenciado pendente; são histórico do Debezium.
