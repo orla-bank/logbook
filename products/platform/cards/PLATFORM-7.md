@@ -3,7 +3,7 @@ id: PLATFORM-7
 title: Temporal no Postgres via CloudNativePG e Kafka via Strimzi na célula
 product: platform
 type: chore
-status: blocked
+status: ready
 priority: p1
 size: m
 tags: [infra]
@@ -17,7 +17,7 @@ blocked_by: "Dúvida para o dono: Kafka da célula por Strimzi ou serviço geren
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T19:00-03:00"
+updated: "2026-12-13T12:11-03:00"
 ---
 
 ## Objetivo
