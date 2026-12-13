@@ -1,9 +1,9 @@
 ---
 id: CHANNEL-2
-title: "Formato e carga do arquivo de BINs das bandeiras"
+title: Formato e carga do arquivo de BINs das bandeiras
 product: channel
 type: feature
-status: ready
+status: blocked
 priority: p1
 size: m
 tags: []
@@ -13,11 +13,11 @@ legacy: []
 epic: ""
 depends_on: [SAIL-2]
 owner: l-furquim
-blocked_by: ""
+blocked_by: "Dúvida para o dono: quais bandeiras entram primeiro e onde está a especificação do arquivo de BINs de cada uma? Agente não tem o layout oficial"
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:04-03:00"
 ---
 
 ## Objetivo
