@@ -3,7 +3,7 @@ id: PLATFORM-11
 title: Fuso horário do Environment
 product: platform
 type: decision
-status: doing
+status: review
 priority: p2
 size: s
 tags: [tenancy]
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:45-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/orla/commit/f9088be]
 created: 2026-12-13
 updated: "2026-12-13T12:45-03:00"
 ---
