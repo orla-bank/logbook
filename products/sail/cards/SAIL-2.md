@@ -1,9 +1,9 @@
 ---
 id: SAIL-2
-title: "Contratos do BIN e do card-vault no apis"
+title: Contratos do BIN e do card-vault no apis
 product: sail
 type: feature
-status: ready
+status: doing
 priority: p1
 size: m
 tags: [contract, security]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: [OCEAN-3]
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: sail-2-contracts
+    front: ""
+    until: "2026-12-13T16:06-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:06-03:00"
 ---
 
 ## Objetivo
