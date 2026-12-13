@@ -1,9 +1,9 @@
 ---
 id: PLATFORM-9
-title: "Identidade do chamador por RPC no Istio ambient"
+title: Identidade do chamador por RPC no Istio ambient
 product: platform
 type: decision
-status: ready
+status: doing
 priority: p1
 size: s
 tags: [needs-decision, security]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: decisions-recorder
+    front: ""
+    until: "2026-12-13T16:43-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:43-03:00"
 ---
 
 ## Objetivo
