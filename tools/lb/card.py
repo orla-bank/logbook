@@ -138,10 +138,11 @@ def _parse_handoff(block: list, path: Path) -> Handoff:
 
 
 class Card:
-    def __init__(self, path: Path, meta: dict, body: str):
+    def __init__(self, path: Path, meta: dict, body: str, source: str = ""):
         self.path = Path(path)
         self.meta = meta
         self.body = body
+        self.source = source
 
     @classmethod
     def read_file(cls, path) -> "Card":
@@ -156,7 +157,7 @@ class Card:
             meta = _coerce_meta(yamlish.loads(raw_meta))
         except yamlish.YamlishError as error:
             raise CardFormatError("%s: %s" % (path, error))
-        return cls(path, meta, body)
+        return cls(path, meta, body, text)
 
     def to_text(self) -> str:
         return "---\n" + yamlish.dumps(self.meta, FIELD_ORDER) + "---\n" + self.body

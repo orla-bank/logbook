@@ -7,7 +7,7 @@ from pathlib import Path
 from tools.lb.card import Card, CardFormatError, HANDOFF_FIELDS
 
 SAMPLE = """---
-id: KEEL-001
+id: KEEL-1
 title: "Ledger: título com # e acento ção"
 product: keel
 type: feature
@@ -72,7 +72,7 @@ Nada.
 
 
 def parse(text: str = SAMPLE) -> Card:
-    return Card.parse_text(text, Path("KEEL-001.md"))
+    return Card.parse_text(text, Path("KEEL-1.md"))
 
 
 class CardTest(unittest.TestCase):
@@ -146,9 +146,9 @@ class CardTest(unittest.TestCase):
 
     def test_read_file(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "KEEL-001.md"
+            path = Path(tmp) / "KEEL-1.md"
             path.write_text(SAMPLE, encoding="utf-8")
-            self.assertEqual("KEEL-001", Card.read_file(path).meta["id"])
+            self.assertEqual("KEEL-1", Card.read_file(path).meta["id"])
 
 
 if __name__ == "__main__":

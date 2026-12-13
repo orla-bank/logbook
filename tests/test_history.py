@@ -23,7 +23,7 @@ HANDOFF_ONE = """### 2026-12-13T10:00:00-03:00 · s1 · alice
 HANDOFF_TWO = HANDOFF_ONE.replace("10:00", "11:00").replace("s1", "s2")
 
 
-def build_card(status="backlog", card_id="KEEL-009", product="keel", handoffs=()):
+def build_card(status="backlog", card_id="KEEL-9", product="keel", handoffs=()):
     body = "## Objetivo\n\nFazer.\n\n## Critério de aceite\n\n- [ ] Item.\n\n## Contexto\n\nNada.\n"
     if handoffs:
         body += "\n## Handoffs\n\n" + "\n".join(handoffs)
@@ -74,14 +74,14 @@ class ValidateChangeTest(unittest.TestCase):
 
     def test_rejects_deleted_card(self):
         issues = rules(validate_change(build_card("ready"), None))
-        self.assertEqual(issues[0].card_id, "KEEL-009")
+        self.assertEqual(issues[0].card_id, "KEEL-9")
         self.assertEqual(issues[0].field, "file")
 
     def test_accepts_new_card_in_any_state(self):
         self.assertEqual(rules(validate_change(None, build_card("done"))), [])
 
     def test_rejects_changed_id_and_product(self):
-        issues = rules(validate_change(build_card("ready"), build_card("ready", card_id="KEEL-010", product="platform")))
+        issues = rules(validate_change(build_card("ready"), build_card("ready", card_id="KEEL-10", product="platform")))
         self.assertEqual(sorted(i.field for i in issues), ["id", "product"])
 
 
@@ -110,36 +110,36 @@ class ValidateAgainstRefTest(unittest.TestCase):
         return validate_against_ref(Board.load(self.root), self.root, "HEAD")
 
     def test_against_ref_reads_git_show(self):
-        path = self.card_file("KEEL-001")
+        path = self.card_file("KEEL-1")
         path.write_text(path.read_text(encoding="utf-8").replace("status: backlog", "status: done"), encoding="utf-8")
         issues = rules(self.check())
-        self.assertEqual([(i.card_id, i.field) for i in issues], [("KEEL-001", "status")])
+        self.assertEqual([(i.card_id, i.field) for i in issues], [("KEEL-1", "status")])
 
     def test_against_ref_accepts_allowed_change(self):
-        path = self.card_file("KEEL-001")
+        path = self.card_file("KEEL-1")
         path.write_text(path.read_text(encoding="utf-8").replace("status: backlog", "status: ready"), encoding="utf-8")
         self.assertEqual(rules(self.check()), [])
 
     def test_against_ref_rejects_deleted_card(self):
-        self.card_file("KEEL-001").unlink()
+        self.card_file("KEEL-1").unlink()
         issues = rules(self.check())
-        self.assertEqual([(i.card_id, i.field) for i in issues], [("KEEL-001", "file")])
+        self.assertEqual([(i.card_id, i.field) for i in issues], [("KEEL-1", "file")])
 
     def test_against_ref_treats_rename_as_delete(self):
-        self.git("mv", str(self.card_file("KEEL-001")), str(self.card_file("KEEL-001").with_name("KEEL-099.md")))
+        self.git("mv", str(self.card_file("KEEL-1")), str(self.card_file("KEEL-1").with_name("KEEL-99.md")))
         issues = rules(self.check())
-        self.assertIn(("KEEL-001", "file"), [(i.card_id, i.field) for i in issues])
+        self.assertIn(("KEEL-1", "file"), [(i.card_id, i.field) for i in issues])
 
     def test_against_ref_ignores_new_cards_and_other_files(self):
-        self.card_file("KEEL-004").write_text(self.card_file("KEEL-001").read_text(encoding="utf-8").replace("KEEL-001", "KEEL-004"), encoding="utf-8")
+        self.card_file("KEEL-4").write_text(self.card_file("KEEL-1").read_text(encoding="utf-8").replace("KEEL-1", "KEEL-4"), encoding="utf-8")
         (self.root / "README.md").write_text("changed", encoding="utf-8")
         self.assertEqual(rules(self.check()), [])
 
     def test_against_ref_reports_unparsable_old_version(self):
-        path = self.card_file("KEEL-001")
+        path = self.card_file("KEEL-1")
         good = path.read_text(encoding="utf-8")
         path.write_text("not a card", encoding="utf-8")
         self.commit("break")
         path.write_text(good, encoding="utf-8")
         issues = rules(validate_against_ref(Board.load(self.root), self.root, "HEAD"))
-        self.assertEqual([(i.card_id, i.field) for i in issues], [("KEEL-001", "file")])
+        self.assertEqual([(i.card_id, i.field) for i in issues], [("KEEL-1", "file")])

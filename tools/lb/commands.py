@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import copy
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from .board import Board
@@ -19,7 +19,7 @@ class CommandError(Exception):
 
 
 def check_now(now: datetime) -> None:
-    if now.tzinfo is None or now.utcoffset() is None:
+    if now is None or now.tzinfo is None or now.utcoffset() is None:
         raise CommandError("now must carry a timezone")
 
 
@@ -57,6 +57,7 @@ def write_card(card: Card) -> None:
     card.path.parent.mkdir(parents=True, exist_ok=True)
     with open(card.path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(card.to_text())
+    card.source = card.to_text()
 
 
 def save_card(board: Board, card_id: str, after: Card, now: datetime, before: Optional[Card] = None) -> list:
@@ -64,7 +65,10 @@ def save_card(board: Board, card_id: str, after: Card, now: datetime, before: Op
     previous = board.cards.get(card_id)
     issues = validate_change(before, after) if before is not None else []
     board.cards[card_id] = after
-    issues = [issue for issue in issues + validate_board(board, now) if issue.level == "error"]
+    issues = [
+        issue for issue in issues + validate_board(board, now)
+        if issue.level == "error" and issue.card_id == card_id
+    ]
     if issues:
         if previous is None:
             del board.cards[card_id]
@@ -83,7 +87,7 @@ def new_card(board: Board, product: str, title: str, type: str = "feature", stat
         raise CommandError("produto %s não existe" % product)
     if who not in board.people:
         raise CommandError("%s não está em people" % who)
-    card_id = "%s-%03d" % (board.products[product].prefix, board.next_number(product))
+    card_id = "%s-%d" % (board.products[product].prefix, board.next_number(product))
     template = Card.read_file(board.root / "templates" / "card.md")
     card = Card(board.card_path(product, card_id), template.meta, template.body)
     card.meta.update({
@@ -91,6 +95,11 @@ def new_card(board: Board, product: str, title: str, type: str = "feature", stat
         "priority": "p2", "size": "m", "owner": who, "created": now.date().isoformat(),
     })
     return card_id, save_card(board, card_id, card, now)
+
+
+def check_other_target(claim: dict, target: str) -> bool:
+    front = read_front(claim)
+    return bool(front) and bool(target) and front != target
 
 
 def take(board: Board, id: str, who: str, session: str, front: Optional[str] = None,
@@ -111,7 +120,7 @@ def take(board: Board, id: str, who: str, session: str, front: Optional[str] = N
         if other == target or not other or not target:
             raise CommandError("%s já pego por %s até %s" % (id, claim.get("by", ""), claim.get("until", "")))
     after = copy_card(card)
-    kept = [claim for claim in live if not (str(claim.get("by", "")) == who and read_front(claim) == target)]
+    kept = [claim for claim in live if str(claim.get("by", "")) != who or check_other_target(claim, target)]
     kept.append({"by": who, "session": session, "front": target, "until": format_moment(now + timedelta(hours=hours))})
     set_claims(after, kept)
     after.meta["status"] = "doing"
@@ -171,7 +180,10 @@ def handoff(board: Board, id: str, who: str, session: str, body: str, now: Optio
     if missing:
         raise CommandError("handoff sem os campos: %s" % ", ".join(missing))
     until = format_moment(now + timedelta(hours=CLAIM_HOURS))
-    renewed = [dict(claim, until=until) if str(claim.get("by", "")) == who else claim for claim in claims]
+    renewed = [
+        dict(claim, until=until) if str(claim.get("by", "")) == who and claim_alive(claim, now) else claim
+        for claim in claims
+    ]
     set_claims(after, renewed)
     return save_card(board, id, after, now, card)
 
@@ -264,6 +276,12 @@ def drop_handoffs(card: Card) -> str:
     return stripped.to_text()
 
 
+def read_handoff_moment(item) -> datetime:
+    if item.at.tzinfo is None:
+        return item.at.replace(tzinfo=timezone.utc)
+    return item.at
+
+
 def brief(board: Board, id: str, front: Optional[str] = None) -> dict:
     card = find_card(board, id)
     product = str(card.meta.get("product", ""))
@@ -279,5 +297,5 @@ def brief(board: Board, id: str, front: Optional[str] = None) -> dict:
     if front:
         chosen = [latest[front]] if front in latest else []
     else:
-        chosen = sorted(latest.values(), key=lambda item: item.at)
+        chosen = sorted(latest.values(), key=read_handoff_moment)
     return {"brief": text, "card": drop_handoffs(card), "handoffs": [item.raw for item in chosen]}

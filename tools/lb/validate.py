@@ -134,7 +134,7 @@ class Validator:
         self.check_acceptance(card_id, card)
         self.check_status(card_id, card)
         self.check_handoffs(card_id, card)
-        self.scan_secrets(card_id, card.to_text())
+        self.scan_secrets(card_id, card.source + "\n" + card.to_text())
 
     def check_identity(self, card_id: str, card: Card) -> None:
         meta = card.meta

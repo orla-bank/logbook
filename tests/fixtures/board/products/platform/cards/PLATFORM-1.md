@@ -1,5 +1,5 @@
 ---
-id: PLATFORM-001
+id: PLATFORM-1
 title: "Escopos do IAM"
 product: platform
 type: feature

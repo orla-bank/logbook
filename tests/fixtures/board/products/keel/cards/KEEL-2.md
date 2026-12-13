@@ -1,5 +1,5 @@
 ---
-id: KEEL-002
+id: KEEL-2
 title: "Postar e estornar journals"
 product: keel
 type: feature
@@ -10,8 +10,8 @@ tags: [money, contract]
 repos: [keel-ledger, apis]
 modules: [ledger]
 legacy: []
-epic: KEEL-001
-depends_on: [KEEL-003]
+epic: KEEL-1
+depends_on: [KEEL-3]
 owner: l-furquim
 claims:
   - by: orchestrator

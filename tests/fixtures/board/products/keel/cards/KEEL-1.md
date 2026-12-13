@@ -1,5 +1,5 @@
 ---
-id: KEEL-001
+id: KEEL-1
 title: "Ledger de ponta a ponta"
 product: keel
 type: epic
