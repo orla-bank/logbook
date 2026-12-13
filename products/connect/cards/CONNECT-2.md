@@ -1,9 +1,9 @@
 ---
 id: CONNECT-2
-title: "Contrato de parceiro e postura e orçamento de tempo por binding"
+title: Contrato de parceiro e postura e orçamento de tempo por binding
 product: connect
 type: feature
-status: ready
+status: blocked
 priority: p1
 size: m
 tags: [contract]
@@ -13,11 +13,11 @@ legacy: []
 epic: ""
 depends_on: [OCEAN-3]
 owner: l-furquim
-blocked_by: ""
+blocked_by: "Dúvida para o dono: não há código nem protos do Connect (connect-runtime vazio). Falta um card antes para criar o runtime do Connect: abro esse card?"
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:04-03:00"
 ---
 
 ## Objetivo
