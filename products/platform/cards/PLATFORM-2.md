@@ -3,7 +3,7 @@ id: PLATFORM-2
 title: Dividir a orla-workflows em orla-workflows-client e orla-workflows-worker
 product: platform
 type: feature
-status: ready
+status: doing
 priority: p0
 size: m
 tags: []
@@ -13,6 +13,11 @@ legacy: []
 epic: ""
 depends_on: [OCEAN-3]
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: platform-2-workflows
+    front: ""
+    until: "2026-12-13T16:20-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
