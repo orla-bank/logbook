@@ -6,7 +6,7 @@ type: decision
 status: doing
 priority: p1
 size: s
-tags: [needs-decision, security]
+tags: [security]
 repos: [platform-card-vault]
 modules: [card-vault]
 legacy: []
@@ -31,9 +31,9 @@ Decidir se o `card-vault` espera o CVV da venda on-us cifrado sob a chave de zon
 
 ## Critério de aceite
 
-- [ ] Decisão tomada pelo dono do projeto
-- [ ] SPEC do `card-vault` e ADR 0021 do `acquiring` atualizados
-- [ ] SAIL-3 e CORAL-2 ajustados se a decisão mudar o contrato
+- [x] Decisão tomada pelo dono do projeto
+- [x] SPEC do `card-vault` e ADR 0021 do `acquiring` atualizados
+- [x] SAIL-3 e CORAL-2 ajustados se a decisão mudar o contrato
 
 ## Contexto
 
