@@ -6,7 +6,7 @@ type: decision
 status: doing
 priority: p2
 size: s
-tags: [needs-decision, money]
+tags: [money]
 repos: [keel-ledger]
 modules: [ledger]
 legacy: []
@@ -31,9 +31,9 @@ Decidir se uma perna de template pode receber a conta em `params` e com que limi
 
 ## Critério de aceite
 
-- [ ] Decisão tomada pelo dono do projeto
-- [ ] ADR registrada como Accepted, ou a Proposed atualizada
-- [ ] Cards que dependem dela ajustados
+- [x] Decisão tomada pelo dono do projeto
+- [x] ADR registrada como Accepted, ou a Proposed atualizada
+- [x] Cards que dependem dela ajustados
 
 ## Contexto
 
