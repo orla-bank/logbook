@@ -1,9 +1,9 @@
 ---
 id: OCEAN-3
-title: "Commitar a reorganização das docs de 12 e 13/12 em cada repositório"
+title: Commitar a reorganização das docs de 12 e 13/12 em cada repositório
 product: ocean
 type: chore
-status: ready
+status: doing
 priority: p0
 size: m
 tags: [docs]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: [OCEAN-2]
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: ocean-3-docs
+    front: ""
+    until: "2026-12-13T16:06-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:06-03:00"
 ---
 
 ## Objetivo
