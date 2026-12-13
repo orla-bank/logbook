@@ -6,7 +6,7 @@ type: decision
 status: doing
 priority: p1
 size: s
-tags: [needs-decision, security]
+tags: [security]
 repos: [platform, deploy]
 modules: []
 legacy: []
@@ -31,9 +31,9 @@ Decidir se a autorização por RPC usa waypoint ou só a identidade do par de se
 
 ## Critério de aceite
 
-- [ ] Decisão tomada pelo dono do projeto
-- [ ] ADR registrada como Accepted, ou a Proposed atualizada
-- [ ] Cards que dependem dela ajustados
+- [x] Decisão tomada pelo dono do projeto
+- [x] ADR registrada como Accepted, ou a Proposed atualizada
+- [x] Cards que dependem dela ajustados
 
 ## Contexto
 
