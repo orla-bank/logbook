@@ -11,13 +11,13 @@ repos: [connect-runtime, apis]
 modules: [connect]
 legacy: []
 epic: ""
-depends_on: [OCEAN-3]
+depends_on: [CONNECT-3]
 owner: l-furquim
 blocked_by: "Dúvida para o dono: não há código nem protos do Connect (connect-runtime vazio). Falta um card antes para criar o runtime do Connect: abro esse card?"
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T12:04-03:00"
+updated: "2026-12-13T19:00-03:00"
 ---
 
 ## Objetivo

@@ -17,7 +17,7 @@ blocked_by: "Dúvida para o dono: quais bandeiras entram primeiro e onde está a
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T12:04-03:00"
+updated: "2026-12-13T19:00-03:00"
 ---
 
 ## Objetivo
@@ -26,13 +26,16 @@ Receber das bandeiras o arquivo de BINs e entregá-lo pela capacidade `card.bin-
 
 ## Critério de aceite
 
-- [ ] Formato do arquivo descrito no SPEC: faixa de BIN, emissor, tipo, produto e país
+- [ ] Bandeiras principais do mercado: Visa, Mastercard, Elo, American Express e Hipercard
+- [ ] Formato provisório próprio da Orla (faixa de BIN, emissor, tipo, produto e país), lido por uma implementação de leitor por bandeira escolhida por fábrica, para trocar pelo layout oficial sem mexer no resto
+- [ ] O caráter provisório fica explícito no código pelo nome das classes e do formato (por exemplo `Provisional...`), sem comentário
 - [ ] Carga periódica por bandeira, idempotente pela versão do arquivo
 - [ ] `card.bin-table.pull` respondendo pelo contrato do SAIL-2
-- [ ] Teste com arquivo de exemplo de cada bandeira suportada
+- [ ] Teste com arquivo de exemplo de cada bandeira no formato provisório
 
 ## Contexto
 
+- Decisão do dono em 2026-12-13: sem layout oficial por enquanto; formato provisório fácil de trocar
 - `services/channel-network/SPEC.md`
 - `services/sail-acquiring/docs/adr/0021-emissor-pela-tabela-de-bins-e-coral-opcional.md`
 
