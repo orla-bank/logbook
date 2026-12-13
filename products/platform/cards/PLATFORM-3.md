@@ -1,9 +1,9 @@
 ---
 id: PLATFORM-3
-title: "Gerar o esqueleto de serviço no padrão único com orla new module"
+title: Gerar o esqueleto de serviço no padrão único com orla new module
 product: platform
 type: feature
-status: ready
+status: doing
 priority: p0
 size: m
 tags: []
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: [PLATFORM-2]
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: platform-3-generator
+    front: ""
+    until: "2026-12-13T16:37-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:37-03:00"
 ---
 
 ## Objetivo
