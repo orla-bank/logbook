@@ -3,7 +3,7 @@ id: PLATFORM-16
 title: "Backend de segredos da célula: Vault ou External Secrets"
 product: platform
 type: decision
-status: ready
+status: doing
 priority: p1
 size: m
 tags: [needs-decision, security]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: decisions-recorder
+    front: ""
+    until: "2026-12-13T16:46-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T22:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:46-03:00"
 ---
 
 ## Objetivo
