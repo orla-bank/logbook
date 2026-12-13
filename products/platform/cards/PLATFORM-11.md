@@ -3,7 +3,7 @@ id: PLATFORM-11
 title: Fuso horário do Environment
 product: platform
 type: decision
-status: review
+status: done
 priority: p2
 size: s
 tags: [tenancy]
@@ -13,11 +13,6 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: decisions-recorder
-    front: ""
-    until: "2026-12-13T16:45-03:00"
 blocked_by: ""
 reason: ""
 evidence: [https://github.com/orla-bank/orla/commit/f9088be]
