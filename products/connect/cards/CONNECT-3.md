@@ -31,13 +31,13 @@ Ter o primeiro corte do runtime do Connect em Go: os seis recursos, a execução
 
 ## Critério de aceite
 
-- [ ] Contratos do Connect no `apis` (`orla.connect.v1`) com os seis recursos e a execução
-- [ ] Serviço Go no esqueleto `cmd/`, `internal/`, `api/` com a `orla-go`, persistência sqlc em Postgres com `tenant_id` e RLS
-- [ ] Capability, Provider, Connector, Connection, Binding e Execution criados e lidos pela API, com binding por LegalEntity
-- [ ] Execução de conector declarativo HTTP com os desfechos `SUCCEEDED`, `FAILED`, `PENDING` e `UNKNOWN`, sem reenvio no `UNKNOWN`, e `idempotency_key` exigida em `command`
-- [ ] `allowedHosts` obrigatório, bloqueio de host privado e de metadados de nuvem, credencial só de escrita e mascarada na execução, circuit breaker por tenant e conexão
-- [ ] Chamada sem `orla-tenant` recusada; teste de dois tenants em paralelo sem vazamento
-- [ ] Teste de ponta a ponta contra o simulador com sucesso, recusa e timeout
+- [x] Contratos do Connect no `apis` (`orla.connect.v1`) com os seis recursos e a execução
+- [x] Serviço Go no esqueleto `cmd/`, `internal/`, `api/` com a `orla-go`, persistência sqlc em Postgres com `tenant_id` e RLS
+- [x] Capability, Provider, Connector, Connection, Binding e Execution criados e lidos pela API, com binding por LegalEntity
+- [x] Execução de conector declarativo HTTP com os desfechos `SUCCEEDED`, `FAILED`, `PENDING` e `UNKNOWN`, sem reenvio no `UNKNOWN`, e `idempotency_key` exigida em `command`
+- [x] `allowedHosts` obrigatório, bloqueio de host privado e de metadados de nuvem, credencial só de escrita e mascarada na execução, circuit breaker por tenant e conexão
+- [x] Chamada sem `orla-tenant` recusada; teste de dois tenants em paralelo sem vazamento
+- [x] Teste de ponta a ponta contra o simulador com sucesso, recusa e timeout
 
 ## Contexto
 

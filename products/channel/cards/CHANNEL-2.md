@@ -31,12 +31,12 @@ Receber das bandeiras o arquivo de BINs e entregá-lo pela capacidade `card.bin-
 
 ## Critério de aceite
 
-- [ ] Bandeiras principais do mercado: Visa, Mastercard, Elo, American Express e Hipercard
-- [ ] Formato provisório próprio da Orla (faixa de BIN, emissor, tipo, produto e país), lido por uma implementação de leitor por bandeira escolhida por fábrica, para trocar pelo layout oficial sem mexer no resto
-- [ ] O caráter provisório fica explícito no código pelo nome das classes e do formato (por exemplo `Provisional...`), sem comentário
-- [ ] Carga periódica por bandeira, idempotente pela versão do arquivo
-- [ ] `card.bin-table.pull` respondendo pelo contrato do SAIL-2
-- [ ] Teste com arquivo de exemplo de cada bandeira no formato provisório
+- [x] Bandeiras principais do mercado: Visa, Mastercard, Elo, American Express e Hipercard
+- [x] Formato provisório próprio da Orla (faixa de BIN, emissor, tipo, produto e país), lido por uma implementação de leitor por bandeira escolhida por fábrica, para trocar pelo layout oficial sem mexer no resto
+- [x] O caráter provisório fica explícito no código pelo nome das classes e do formato (por exemplo `Provisional...`), sem comentário
+- [x] Carga periódica por bandeira, idempotente pela versão do arquivo
+- [x] `card.bin-table.pull` respondendo pelo contrato do SAIL-2
+- [x] Teste com arquivo de exemplo de cada bandeira no formato provisório
 
 ## Contexto
 

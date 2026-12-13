@@ -31,10 +31,10 @@ Ajustar o `cards` ao contrato novo: ele só diz se o BIN é de um emissor do ten
 
 ## Critério de aceite
 
-- [ ] `card.classify` renomeado para `card.issuer.classify` no serviço
-- [ ] Montagem do `network_pan_block` removida do `cards`
-- [ ] `external_card_bins` removida
-- [ ] Testes do classify com tenant que tem e que não tem o BIN
+- [x] `card.classify` renomeado para `card.issuer.classify` no serviço
+- [x] Montagem do `network_pan_block` removida do `cards`
+- [x] `external_card_bins` removida
+- [x] Testes do classify com tenant que tem e que não tem o BIN
 
 ## Contexto
 

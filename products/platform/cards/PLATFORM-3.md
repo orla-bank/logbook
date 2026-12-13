@@ -31,11 +31,11 @@ Ter um gerador que cria qualquer serviço Java já no padrão de pacotes único 
 
 ## Critério de aceite
 
-- [ ] `orla new module <produto>-<servico>` gera `-core`, `-workflow-api`, `-api` e `-worker`
-- [ ] Pacote raiz `com.orla.<produto>.<servico>` com as pastas da ADR 0027
-- [ ] Um caso de uso de exemplo com `I<Acao>UseCase`, `Command`, `Result` e `impl/`
-- [ ] O serviço gerado compila, passa no `orla-format` e nas regras ARCH e LAYOUT do platform
-- [ ] Teste com Testcontainers de exemplo rodando
+- [x] `orla new module <produto>-<servico>` gera `-core`, `-workflow-api`, `-api` e `-worker`
+- [x] Pacote raiz `com.orla.<produto>.<servico>` com as pastas da ADR 0027
+- [x] Um caso de uso de exemplo com `I<Acao>UseCase`, `Command`, `Result` e `impl/`
+- [x] O serviço gerado compila, passa no `orla-format` e nas regras ARCH e LAYOUT do platform
+- [x] Teste com Testcontainers de exemplo rodando
 
 ## Contexto
 
