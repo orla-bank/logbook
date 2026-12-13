@@ -3,7 +3,7 @@ id: PLATFORM-4
 title: Dar uma porta própria a cada serviço dividido no dev/services.yaml
 product: platform
 type: chore
-status: doing
+status: review
 priority: p0
 size: s
 tags: []
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:16-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/dev/commit/cd7625072fb17d735839f11ad911bd77e1e2cd9c]
 created: 2026-12-13
 updated: "2026-12-13T12:16-03:00"
 ---
