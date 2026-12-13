@@ -1,9 +1,9 @@
 ---
 id: PLATFORM-13
-title: "CVV do on-us sob a chave de zona on-us no card-vault"
+title: CVV do on-us sob a chave de zona on-us no card-vault
 product: platform
 type: decision
-status: ready
+status: doing
 priority: p1
 size: s
 tags: [needs-decision, security]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: decisions-recorder
+    front: ""
+    until: "2026-12-13T16:44-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T21:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:44-03:00"
 ---
 
 ## Objetivo
