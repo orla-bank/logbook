@@ -1,9 +1,9 @@
 ---
 id: KEEL-3
-title: "Perna de template do ledger com a conta vinda de params"
+title: Perna de template do ledger com a conta vinda de params
 product: keel
 type: decision
-status: ready
+status: doing
 priority: p2
 size: s
 tags: [needs-decision, money]
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: decisions-recorder
+    front: ""
+    until: "2026-12-13T16:44-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T12:44-03:00"
 ---
 
 ## Objetivo
