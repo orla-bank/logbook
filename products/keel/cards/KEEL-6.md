@@ -3,7 +3,7 @@ id: KEEL-6
 title: Dívida de tarifa sem saldo
 product: keel
 type: decision
-status: review
+status: done
 priority: p2
 size: s
 tags: [money]
@@ -13,11 +13,6 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: decisions-recorder
-    front: ""
-    until: "2026-12-13T16:45-03:00"
 blocked_by: ""
 reason: ""
 evidence: [https://github.com/orla-bank/keel-pricing/commit/cb967c1]
