@@ -6,7 +6,7 @@ type: decision
 status: doing
 priority: p2
 size: s
-tags: [needs-decision, money, regulatory]
+tags: [money, regulatory]
 repos: [coral-credit]
 modules: [credit]
 legacy: []
@@ -31,9 +31,9 @@ Decidir a ADR Proposed do produto de crédito configurável.
 
 ## Critério de aceite
 
-- [ ] Decisão tomada pelo dono do projeto
-- [ ] ADR registrada como Accepted, ou a Proposed atualizada
-- [ ] Cards que dependem dela ajustados
+- [x] Decisão tomada pelo dono do projeto
+- [x] ADR registrada como Accepted, ou a Proposed atualizada
+- [x] Cards que dependem dela ajustados
 
 ## Contexto
 
