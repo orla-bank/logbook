@@ -31,10 +31,10 @@ Publicar nos repositórios as docs reorganizadas: pastas renomeadas, SPECs e ADR
 
 ## Critério de aceite
 
-- [ ] Cada repositório com mudança de docs tem um commit pequeno, em inglês e no imperativo, e o push feito
-- [ ] As 13 pastas novas viram repositórios git com o `origin` no repositório novo
-- [ ] O `services/payments` fica só com o README de legado e as ADRs que ficaram nele
-- [ ] O link check das docs passa, com só o link permitido do template de SPEC
+- [x] Cada repositório com mudança de docs tem um commit pequeno, em inglês e no imperativo, e o push feito
+- [x] As 13 pastas novas viram repositórios git com o `origin` no repositório novo
+- [x] O `services/payments` fica só com o README de legado e as ADRs que ficaram nele
+- [x] O link check das docs passa, com só o link permitido do template de SPEC
 
 ## Contexto
 
