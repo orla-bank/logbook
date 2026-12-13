@@ -41,3 +41,10 @@ Decidir como o score externo `fraud.score@1` cabe no orçamento de 80 ms da auto
 - `docs/adr/0039-postura-e-orcamento-de-tempo-por-binding.md`
 
 ## Handoffs
+
+### 2026-12-13T12:44-03:00 · decisions-recorder · orchestrator
+- Feito: decisão do dono (2026-12-13, critério: a opção mais madura, profissional, escalável e segura) registrada. ADR 0014 do `rules` e REQ-FRD-039: `fraud.score@1` com até 40 ms por Binding dentro dos 80 ms; no timeout valem as regras internas em stand-in, nunca aprovação automática. ADR 0039 item 14 (orla f67f9ae): `limits.check` e `fraud.assess` em `CLOSED` por padrão; `fraud-and-aml.md` ajustado.
+- Estado: docs atualizados e enviados à `main`; evidência: https://github.com/orla-bank/gauge-rules/commit/3a92f23
+- Decisões: as do dono, sem reabrir.
+- Próximo passo: nenhum neste card; os cards de implementação seguem o que está nas ADRs e SPECs.
+- Não fazer: não reabrir a decisão.
