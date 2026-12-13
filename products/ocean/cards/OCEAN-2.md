@@ -31,10 +31,10 @@ Deixar cada serviço num repositório do `orla-bank` com o mesmo nome da pasta, 
 
 ## Critério de aceite
 
-- [ ] Os 20 repositórios do mapa renomeados no GitHub, com o redirecionamento do nome antigo funcionando
-- [ ] Os 13 repositórios novos criados como privados e vazios
-- [ ] O `origin` de cada clone renomeado aponta para o nome novo
-- [ ] `gh repo list orla-bank` não mostra mais nenhum nome antigo do mapa, além de `payments`
+- [x] Os 20 repositórios do mapa renomeados no GitHub, com o redirecionamento do nome antigo funcionando
+- [x] Os 13 repositórios novos criados como privados e vazios
+- [x] O `origin` de cada clone renomeado aponta para o nome novo
+- [x] `gh repo list orla-bank` não mostra mais nenhum nome antigo do mapa, além de `payments`
 
 ## Contexto
 
