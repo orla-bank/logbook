@@ -40,3 +40,10 @@ Decidir onde ficam as credenciais das conexões do Connect e os outros segredos 
 - `services/connect-runtime/SPEC.md` REQ-CON-010
 
 ## Handoffs
+
+### 2026-12-13T12:46-03:00 · decisions-recorder · orchestrator
+- Feito: decisão do dono (2026-12-13, critério: a opção mais madura, profissional, escalável e segura) registrada. ADR 0024: segredo da célula pelo External Secrets Operator, backend por nuvem (AWS Secrets Manager, GCP Secret Manager, Azure Key Vault, HashiCorp Vault na BYOC sem provedor); nada no repositório nem em ConfigMap sem selo. `infra` (568c961) e `deploy` (1c87ee7) ajustados.
+- Estado: docs atualizados e enviados à `main`; evidência: https://github.com/orla-bank/orla/commit/734be69
+- Decisões: as do dono, sem reabrir.
+- Próximo passo: nenhum neste card; os cards de implementação seguem o que está nas ADRs e SPECs.
+- Não fazer: não reabrir a decisão.
