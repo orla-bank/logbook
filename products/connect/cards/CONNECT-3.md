@@ -18,6 +18,10 @@ claims:
     session: connect-3-runtime
     front: F3
     until: "2026-12-13T16:31-03:00"
+  - by: orchestrator
+    session: connect-3-runtime
+    front: F4
+    until: "2026-12-13T16:31-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
