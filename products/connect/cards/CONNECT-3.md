@@ -16,10 +16,6 @@ owner: l-furquim
 claims:
   - by: orchestrator
     session: connect-3-runtime
-    front: F1
-    until: "2026-12-13T16:16-03:00"
-  - by: orchestrator
-    session: connect-3-runtime
     front: F2
     until: "2026-12-13T16:16-03:00"
 blocked_by: ""
