@@ -3,7 +3,7 @@ id: CORAL-2
 title: cards responde card.issuer.classify e deixa de montar o network_pan_block
 product: coral
 type: feature
-status: ready
+status: doing
 priority: p1
 size: s
 tags: [contract]
@@ -13,11 +13,16 @@ legacy: [cards]
 epic: ""
 depends_on: [SAIL-2]
 owner: l-furquim
+claims:
+  - by: orchestrator
+    session: coral-2-onus
+    front: ""
+    until: "2026-12-13T16:37-03:00"
 blocked_by: "Dúvida para o dono: o on-us casa o BIN com card_products.bin por prefixo (como o SAIL-2 deixou) ou exato?"
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T12:35-03:00"
+updated: "2026-12-13T12:37-03:00"
 ---
 
 ## Objetivo
