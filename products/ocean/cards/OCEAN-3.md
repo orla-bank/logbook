@@ -1,0 +1,40 @@
+---
+id: OCEAN-3
+title: "Commitar a reorganização das docs de 12 e 13/12 em cada repositório"
+product: ocean
+type: chore
+status: ready
+priority: p0
+size: m
+tags: [docs]
+repos: [orla]
+modules: []
+legacy: []
+epic: ""
+depends_on: [OCEAN-2]
+owner: l-furquim
+blocked_by: ""
+reason: ""
+evidence: []
+created: "2026-12-13"
+updated: "2026-12-13T16:00-03:00"
+---
+
+## Objetivo
+
+Publicar nos repositórios as docs reorganizadas: pastas renomeadas, SPECs e ADRs divididos, padrão único de código e dependências entre produtos.
+
+## Critério de aceite
+
+- [ ] Cada repositório com mudança de docs tem um commit pequeno, em inglês e no imperativo, e o push feito
+- [ ] As 13 pastas novas viram repositórios git com o `origin` no repositório novo
+- [ ] O `services/payments` fica só com o README de legado e as ADRs que ficaram nele
+- [ ] O link check das docs passa, com só o link permitido do template de SPEC
+
+## Contexto
+
+- `AGENTS.md` regra 19 (commits)
+- `docs/adr/0030-um-repositorio-por-pasta.md`
+- `docs/adr/0027-estilo-por-modulo-e-pastas.md`
+
+## Handoffs
