@@ -7,7 +7,7 @@ status: ready
 priority: p2
 size: s
 tags: [contract]
-repos: [channel-network, apis, sandbox-simulator]
+repos: [channel-network, apis]
 modules: []
 legacy: []
 epic: ""
@@ -26,7 +26,7 @@ Fechar as pendências deixadas pelo CHANNEL-2.
 
 ## Critério de aceite
 
-- [ ] O simulador serve um arquivo de BINs por bandeira no formato provisório
+- [ ] O simulador serve um arquivo de BINs por bandeira no formato provisório (`sandbox-simulator`, repo de outro produto; mexer só no cenário de BIN)
 - [ ] O evento da tabela de BINs leva o `legal_entity_id` correto
 - [ ] `consumers.yaml` do `apis` lista o `acquiring` como consumidor, não o `cards`
 
