@@ -6,7 +6,7 @@ type: decision
 status: doing
 priority: p1
 size: s
-tags: [needs-decision, security, regulatory]
+tags: [security, regulatory]
 repos: [platform-card-vault]
 modules: [card-vault]
 legacy: []
@@ -31,9 +31,9 @@ Confirmar se o `card-vault` pode ter as chaves do adquirente e do emissor no mes
 
 ## Critério de aceite
 
-- [ ] Decisão tomada pelo dono do projeto
-- [ ] ADR registrada como Accepted, ou a Proposed atualizada
-- [ ] Cards que dependem dela ajustados
+- [x] Decisão tomada pelo dono do projeto
+- [x] ADR registrada como Accepted, ou a Proposed atualizada
+- [x] Cards que dependem dela ajustados
 
 ## Contexto
 
