@@ -6,7 +6,7 @@ type: decision
 status: doing
 priority: p1
 size: s
-tags: [needs-decision, security]
+tags: [security]
 repos: [gauge-rules]
 modules: [rules]
 legacy: []
@@ -31,9 +31,9 @@ Decidir como o score externo `fraud.score@1` cabe no orçamento de 80 ms da auto
 
 ## Critério de aceite
 
-- [ ] Decisão tomada pelo dono do projeto
-- [ ] ADR registrada como Accepted, ou a Proposed atualizada
-- [ ] Cards que dependem dela ajustados
+- [x] Decisão tomada pelo dono do projeto
+- [x] ADR registrada como Accepted, ou a Proposed atualizada
+- [x] Cards que dependem dela ajustados
 
 ## Contexto
 
