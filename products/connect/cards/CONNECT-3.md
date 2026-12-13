@@ -67,12 +67,12 @@ Ter o primeiro corte do runtime do Connect em Go: os seis recursos, a execução
 ### F3 · Execução declarativa e desfechos
 - arquivos: services/connect-runtime/internal/runtime
 - depende de: F2
-- [ ] feito
+- [x] feito
 
 ### F4 · Egress seguro e circuit breaker
 - arquivos: services/connect-runtime/internal/egress
 - depende de: F2
-- [ ] feito
+- [x] feito
 
 ## Handoffs
 
