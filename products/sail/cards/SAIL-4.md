@@ -3,7 +3,7 @@ id: SAIL-4
 title: Split de pagamento para marketplace
 product: sail
 type: decision
-status: doing
+status: review
 priority: p2
 size: s
 tags: [money]
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:45-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/sail-acquiring/commit/b449a86]
 created: 2026-12-13
 updated: "2026-12-13T12:45-03:00"
 ---
