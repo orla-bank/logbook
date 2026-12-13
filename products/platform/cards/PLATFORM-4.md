@@ -17,12 +17,12 @@ claims:
   - by: orchestrator
     session: platform-4-ports
     front: ""
-    until: "2026-12-13T16:21-03:00"
+    until: "2026-12-13T16:25-03:00"
 blocked_by: ""
 reason: ""
 evidence: [https://github.com/orla-bank/dev/commit/cd7625072fb17d735839f11ad911bd77e1e2cd9c, https://github.com/orla-bank/dev/pull/1]
 created: 2026-12-13
-updated: "2026-12-13T12:21-03:00"
+updated: "2026-12-13T12:25-03:00"
 ---
 
 ## Objetivo
@@ -55,3 +55,10 @@ Acabar com as portas compartilhadas herdadas dos repositórios que guardavam mai
 - Decisões: entrega por branch e PR; sem force-push, os reverts ficam no histórico.
 - Próximo passo: revisar e fazer merge dos 11 PRs.
 - Não fazer: não tratar os commits cd76250, ca8e615 e irmãos como entregues (foram revertidos). O teste `TestPollMerchantCodesTimeoutSaysWhatIsMissing` falha pelo timeout de 20ms, sem relação com as portas; não corrigir neste card.
+
+### 2026-12-13T12:25-03:00 · platform-4-ports · orchestrator
+- Feito: o dono pediu o merge; os 11 PRs de `chore/platform-4-ports` foram mergeados (rebase).
+- Estado: a mudança está no `main` dos 11 repos. Card em review, esperando ser aceito.
+- Decisões: nada novo.
+- Próximo passo: mover o card para done.
+- Não fazer: não corrigir aqui o teste `TestPollMerchantCodesTimeoutSaysWhatIsMissing` (timeout de 20ms no `dev/cli`, sem relação com as portas).
