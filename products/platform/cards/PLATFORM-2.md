@@ -3,7 +3,7 @@ id: PLATFORM-2
 title: Dividir a orla-workflows em orla-workflows-client e orla-workflows-worker
 product: platform
 type: feature
-status: doing
+status: review
 priority: p0
 size: m
 tags: []
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:20-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/platform/pull/1]
 created: 2026-12-13
 updated: "2026-12-13T12:20-03:00"
 ---
