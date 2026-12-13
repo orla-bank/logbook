@@ -3,7 +3,7 @@ id: PLATFORM-4
 title: Dar uma porta própria a cada serviço dividido no dev/services.yaml
 product: platform
 type: chore
-status: review
+status: done
 priority: p0
 size: s
 tags: []
@@ -13,11 +13,6 @@ legacy: []
 epic: ""
 depends_on: [OCEAN-3]
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: platform-4-ports
-    front: ""
-    until: "2026-12-13T16:25-03:00"
 blocked_by: ""
 reason: ""
 evidence: [https://github.com/orla-bank/dev/commit/cd7625072fb17d735839f11ad911bd77e1e2cd9c, https://github.com/orla-bank/dev/pull/1]
