@@ -1,0 +1,203 @@
+{
+  "products": [
+    {
+      "slug": "keel",
+      "prefix": "KEEL",
+      "title": "Orla Keel",
+      "modules": [
+        "ledger",
+        "accounts",
+        "pricing"
+      ],
+      "repos": [
+        "keel-accounts",
+        "keel-ledger",
+        "keel-pricing"
+      ]
+    },
+    {
+      "slug": "gauge",
+      "prefix": "GAUGE",
+      "title": "Orla Gauge",
+      "modules": [
+        "rules"
+      ],
+      "repos": [
+        "gauge-rules"
+      ]
+    },
+    {
+      "slug": "beacon",
+      "prefix": "BEACON",
+      "title": "Orla Beacon",
+      "modules": [
+        "parties",
+        "onboarding",
+        "customer-auth"
+      ],
+      "repos": [
+        "beacon-customer-auth",
+        "beacon-onboarding",
+        "beacon-parties"
+      ]
+    },
+    {
+      "slug": "current",
+      "prefix": "CURRENT",
+      "title": "Orla Current",
+      "modules": [
+        "pix",
+        "ted",
+        "transfers",
+        "boleto"
+      ],
+      "repos": [
+        "current-boleto",
+        "current-pix",
+        "current-ted",
+        "current-transfers"
+      ]
+    },
+    {
+      "slug": "channel",
+      "prefix": "CHANNEL",
+      "title": "Orla Channel",
+      "modules": [
+        "network"
+      ],
+      "repos": [
+        "channel-network"
+      ]
+    },
+    {
+      "slug": "connect",
+      "prefix": "CONNECT",
+      "title": "Orla Connect",
+      "modules": [
+        "connect"
+      ],
+      "repos": [
+        "connect-runtime"
+      ]
+    },
+    {
+      "slug": "sail",
+      "prefix": "SAIL",
+      "title": "Orla Sail",
+      "modules": [
+        "acquiring",
+        "receivables",
+        "card-vault"
+      ],
+      "repos": [
+        "sail-acquiring",
+        "sail-receivables",
+        "platform-card-vault"
+      ]
+    },
+    {
+      "slug": "coral",
+      "prefix": "CORAL",
+      "title": "Orla Coral",
+      "modules": [
+        "cards",
+        "card-billing",
+        "credit",
+        "card-vault"
+      ],
+      "repos": [
+        "coral-card-billing",
+        "coral-cards",
+        "coral-credit",
+        "platform-card-vault"
+      ]
+    },
+    {
+      "slug": "rudder",
+      "prefix": "RUDDER",
+      "title": "Orla Rudder",
+      "modules": [
+        "reconciliation",
+        "treasury",
+        "compliance",
+        "activity"
+      ],
+      "repos": [
+        "rudder-activity",
+        "rudder-compliance",
+        "rudder-reconciliation",
+        "rudder-treasury"
+      ]
+    },
+    {
+      "slug": "sandbox",
+      "prefix": "SANDBOX",
+      "title": "Orla Sandbox",
+      "modules": [
+        "simulator"
+      ],
+      "repos": [
+        "sandbox-simulator"
+      ]
+    },
+    {
+      "slug": "console",
+      "prefix": "CONSOLE",
+      "title": "Orla Console",
+      "modules": [
+        "console"
+      ],
+      "repos": [
+        "console-web"
+      ]
+    },
+    {
+      "slug": "platform",
+      "prefix": "PLATFORM",
+      "title": "Plataforma",
+      "modules": [
+        "organizations",
+        "catalog",
+        "saas-billing",
+        "iam",
+        "gateway-authz",
+        "approvals",
+        "events-hub",
+        "notification",
+        "card-vault"
+      ],
+      "repos": [
+        "platform-approvals",
+        "platform-card-vault",
+        "platform-catalog",
+        "platform-events-hub",
+        "platform-gateway-authz",
+        "platform-iam",
+        "platform-notification",
+        "platform-organizations",
+        "platform-saas-billing"
+      ]
+    },
+    {
+      "slug": "ocean",
+      "prefix": "OCEAN",
+      "title": "Orla Ocean",
+      "modules": [],
+      "repos": [
+        "payments"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "login": "l-furquim",
+      "email": "furquimmsw@gmail.com",
+      "kind": "human"
+    },
+    {
+      "login": "orchestrator",
+      "email": "",
+      "kind": "agent"
+    }
+  ]
+}

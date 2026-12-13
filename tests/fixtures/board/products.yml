@@ -1,0 +1,10 @@
+{
+  "products": [
+    {"slug": "keel", "prefix": "KEEL", "title": "Orla Keel", "modules": ["ledger", "accounts"], "repos": ["keel-ledger", "keel-accounts"]},
+    {"slug": "platform", "prefix": "PLATFORM", "title": "Plataforma", "modules": ["iam", "catalog"], "repos": ["platform-iam", "platform-catalog"]}
+  ],
+  "people": [
+    {"login": "l-furquim", "email": "furquimmsw@gmail.com", "kind": "human"},
+    {"login": "orchestrator", "email": "", "kind": "agent"}
+  ]
+}
