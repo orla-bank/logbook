@@ -3,7 +3,7 @@ id: SAIL-4
 title: Split de pagamento para marketplace
 product: sail
 type: decision
-status: review
+status: done
 priority: p2
 size: s
 tags: [money]
@@ -13,16 +13,11 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: decisions-recorder
-    front: ""
-    until: "2026-12-13T16:45-03:00"
 blocked_by: ""
 reason: ""
 evidence: [https://github.com/orla-bank/sail-acquiring/commit/b449a86]
 created: 2026-12-13
-updated: "2026-12-13T12:45-03:00"
+updated: "2026-12-13T12:46-03:00"
 ---
 
 ## Objetivo
