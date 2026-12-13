@@ -3,7 +3,7 @@ id: CONNECT-4
 title: Corrigir as lacunas do primeiro corte do runtime do Connect
 product: connect
 type: bug
-status: doing
+status: review
 priority: p1
 size: m
 tags: [security]
@@ -20,9 +20,9 @@ claims:
     until: "2026-12-13T18:04-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/connect-runtime/commit/d808409]
 created: 2026-12-13
-updated: "2026-12-13T14:04-03:00"
+updated: "2026-12-13T14:05-03:00"
 ---
 
 ## Objetivo
