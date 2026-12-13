@@ -6,7 +6,7 @@ type: decision
 status: ready
 priority: p2
 size: s
-tags: [needs-decision, regulatory]
+tags: [regulatory]
 repos: [rudder-compliance]
 modules: [compliance]
 legacy: []
@@ -26,9 +26,9 @@ Decidir de onde o `compliance` tira o documento para o reporte regulatório e o 
 
 ## Critério de aceite
 
-- [ ] Decisão tomada pelo dono do projeto
-- [ ] ADR registrada como Accepted, ou a Proposed atualizada
-- [ ] Cards que dependem dela ajustados
+- [x] Decisão tomada pelo dono do projeto
+- [x] ADR registrada como Accepted, ou a Proposed atualizada
+- [x] Cards que dependem dela ajustados
 
 ## Contexto
 
