@@ -3,7 +3,7 @@ id: CONNECT-3
 title: Criar o runtime do Orla Connect no connect-runtime
 product: connect
 type: feature
-status: review
+status: done
 priority: p1
 size: l
 tags: [contract, tenancy, security]
@@ -13,16 +13,11 @@ legacy: []
 epic: ""
 depends_on: []
 owner: l-furquim
-claims:
-  - by: orchestrator
-    session: connect-3-runtime
-    front: F4
-    until: "2026-12-13T16:44-03:00"
 blocked_by: ""
 reason: ""
 evidence: [https://github.com/orla-bank/connect-runtime/commit/ddf986e17fdd658352072b23069bfcdf597b6595]
 created: 2026-12-13
-updated: "2026-12-13T12:46-03:00"
+updated: "2026-12-13T13:17-03:00"
 ---
 
 ## Objetivo
