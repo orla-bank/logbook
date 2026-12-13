@@ -3,7 +3,7 @@ id: CORAL-2
 title: cards responde card.issuer.classify e deixa de montar o network_pan_block
 product: coral
 type: feature
-status: doing
+status: review
 priority: p1
 size: s
 tags: [contract]
@@ -20,7 +20,7 @@ claims:
     until: "2026-12-13T16:51-03:00"
 blocked_by: "Dúvida para o dono: o on-us casa o BIN com card_products.bin por prefixo (como o SAIL-2 deixou) ou exato?"
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/coral-cards/commit/c1dda19]
 created: 2026-12-13
 updated: "2026-12-13T12:51-03:00"
 ---
