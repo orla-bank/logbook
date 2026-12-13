@@ -71,3 +71,11 @@ Ter o primeiro corte do runtime do Connect em Go: os seis recursos, a execução
 - [ ] feito
 
 ## Handoffs
+
+### 2026-12-13T12:16-03:00 · connect-3-runtime · orchestrator · F1
+- Feito: F1. `orla/capability/v1/capability.proto` (CapabilityKind, option `capability` 50003, Outcome, CapabilityResult, CapabilityError, conforme ADR 0015 do apis) e `orla/connect/v1/` (`resources.proto` com os seis recursos e a Operation declarativa; `connect_service.proto` com Invoke, GetExecution e ResolveExecution; `connect_admin_service.proto` com Put/Get/List de Capability, Provider e Connector e Create/Get/List de Connection, Binding e List de Execution). `buf.gen.go.yaml` gera Go com gRPC para capability e connect; `go.mod` ganhou o grpc.
+- Estado: branch `feat/connect-3-contracts` no apis, commit 6413df7, push feito. `buf lint` e `buf breaking` limpos, `go build ./gen/go/...` ok. PR abre junto com o do connect-runtime.
+- Decisões: só o gRPC interno; Capability, Provider e Connector entram pelo `cell-agent` (Put*). Prefixos de id `cxn_`, `bnd_`, `exe_`. Credencial só de escrita (`CredentialInput`), a Connection só diz `has_credential`. Conector declarativo como proto estruturado (request com templates CEL, outcome por CEL, output, resolve_unknown, correlate).
+- Próximo passo: F2 no connect-runtime consumindo `github.com/orla-bank/apis/gen/go/orla/connect/v1`.
+- Não fazer: não pôr `google.api.http` no pacote interno; não criar `tenant_id` em mensagem.
+- Perguntas: (1) o pacote público `orla.public.connect.v1` (REST do SPEC seção 8) e o `scope` no `access` ficam para outro card? (2) callers de ConnectAdminService: só `cell-agent` por ora, falta definir quem fala pelo console. (3) catálogo de erros diz `CONNECTION_CIRCUIT_OPEN`, o SPEC diz `CIRCUIT_OPEN`; seguimos o catálogo.
