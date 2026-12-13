@@ -31,11 +31,11 @@ Separar o lado que inicia e sinaliza workflows do lado que roda workers, para o 
 
 ## Critério de aceite
 
-- [ ] `orla-workflows-client` publicado, sem dependência de worker
-- [ ] `orla-workflows-worker` publicado, com o registro de schedules só nele
-- [ ] Task queues `<module>`, `<module>-batch` e `<module>-io` montadas pela lib
-- [ ] Worker Versioning ligado no worker
-- [ ] Testes no ambiente de teste do Temporal
+- [x] `orla-workflows-client` publicado, sem dependência de worker
+- [x] `orla-workflows-worker` publicado, com o registro de schedules só nele
+- [x] Task queues `<module>`, `<module>-batch` e `<module>-io` montadas pela lib
+- [x] Worker Versioning ligado no worker
+- [x] Testes no ambiente de teste do Temporal
 
 ## Contexto
 
