@@ -58,7 +58,7 @@ Ter o primeiro corte do runtime do Connect em Go: os seis recursos, a execução
 ### F2 · Recursos, persistência e API
 - arquivos: services/connect-runtime/cmd, services/connect-runtime/api, services/connect-runtime/internal/catalog, services/connect-runtime/db
 - depende de: F1
-- [ ] feito
+- [x] feito
 
 ### F3 · Execução declarativa e desfechos
 - arquivos: services/connect-runtime/internal/runtime
