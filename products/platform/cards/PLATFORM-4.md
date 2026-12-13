@@ -31,9 +31,9 @@ Acabar com as portas compartilhadas herdadas dos repositórios que guardavam mai
 
 ## Critério de aceite
 
-- [ ] Cada serviço de `services/` tem porta própria no `dev/services.yaml`
-- [ ] A tabela de portas do `07-platform` bate com o `services.yaml`
-- [ ] Os SPECs dos serviços divididos citam a porta nova
+- [x] Cada serviço de `services/` tem porta própria no `dev/services.yaml`
+- [x] A tabela de portas do `07-platform` bate com o `services.yaml`
+- [x] Os SPECs dos serviços divididos citam a porta nova
 
 ## Contexto
 
