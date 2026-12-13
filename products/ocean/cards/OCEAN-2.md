@@ -1,9 +1,9 @@
 ---
 id: OCEAN-2
-title: "Renomear e criar os repositórios no orla-bank no padrão produto-servico"
+title: Renomear e criar os repositórios no orla-bank no padrão produto-servico
 product: ocean
 type: chore
-status: ready
+status: doing
 priority: p0
 size: s
 tags: []
@@ -13,11 +13,16 @@ legacy: []
 epic: ""
 depends_on: []
 owner: orchestrator
+claims:
+  - by: orchestrator
+    session: local_0cab43a0
+    front: ""
+    until: "2026-12-13T15:48-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
-created: "2026-12-13"
-updated: "2026-12-13T16:00-03:00"
+created: 2026-12-13
+updated: "2026-12-13T11:48-03:00"
 ---
 
 ## Objetivo
