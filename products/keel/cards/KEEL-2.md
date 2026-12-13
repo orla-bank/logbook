@@ -17,12 +17,12 @@ claims:
   - by: orchestrator
     session: keel-2-ledger-pilot
     front: F1
-    until: "2026-12-13T17:34-03:00"
+    until: "2026-12-13T17:40-03:00"
 blocked_by: ""
 reason: ""
 evidence: []
 created: 2026-12-13
-updated: "2026-12-13T13:34-03:00"
+updated: "2026-12-13T13:40-03:00"
 ---
 
 ## Objetivo
@@ -69,3 +69,10 @@ Migrar o ledger para o padrão de pacotes único e o split Maven, validando o pa
 - [ ] feito
 
 ## Handoffs
+
+### 2026-12-13T13:40-03:00 · keel-2-ledger-pilot · orchestrator · F1
+- Feito: F1. Agregador `keel-ledger` com `keel-ledger-workflow-api`, `-core`, `-worker` e `-api`, raiz `com.orla.keel.ledger`. Commit `1031b36` em `feat/keel-2` (origin). `verify` verde: 105 unitários e 43 ITs, igual à base (107 menos as duas regras antigas abaixo).
+- Estado: os pacotes internos ainda são os antigos (`application/`, `domain/`, `infrastructure/`); F2 a F4 os trocam. O push direto para `main` do keel-ledger foi barrado pelo classificador de permissão; está em `origin/feat/keel-2` esperando aprovação.
+- Decisões: `LedgerApplication` saiu do código (ADR 0027 item 5) e virou `LedgerTestApplication` nos testes do core e da api. Os ITs gRPC ficaram no `-api`, que tem o `-worker` como dependência de teste (o `HoldInvariantIT` precisa do workflow registrado). Os testes de categoria que usam o `LedgerMessageMapper` foram para o `-api`. O `ArchitectureTest` do core roda as regras antigas sem ARCH-08 e LAYOUT-01 até F4. Redis entra no core por `spring-boot-starter-data-redis` direto. jOOQ gerado em `com.orla.keel.ledger.infrastructure.adapter.outbound.persistence.jooq` até F2.
+- Próximo passo: F2. Mover `domain/model` para `entity/` (o `sealed` `AccountTarget` vira `IAccountTarget`; records com lógica como `LineRequest`, `CachedBalance`, `InternalCode`, `HotAccounts` e `BlockedFunds` viram classes), `domain/exception` para `exception/`, os `Jooq*Repository` e o `LedgerRecordMapper` para `repository/` (jOOQ em `repository.jooq`), e apagar as portas `application/port/outbound`.
+- Não fazer: `orla run ledger` (`./mvnw spring-boot:run` na raiz) não funciona mais até existir a `-local-app` da distribution (ADR 0033 item 8); não reponha um `*Application` no serviço. Rode o Maven com JDK 25 e `DOCKER_HOST` do OrbStack.
