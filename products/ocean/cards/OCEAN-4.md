@@ -3,7 +3,7 @@ id: OCEAN-4
 title: Voltar a compilar os serviços depois da divisão da orla-workflows
 product: ocean
 type: bug
-status: doing
+status: review
 priority: p0
 size: m
 tags: []
@@ -20,9 +20,9 @@ claims:
     until: "2026-12-13T17:16-03:00"
 blocked_by: ""
 reason: ""
-evidence: []
+evidence: [https://github.com/orla-bank/keel-ledger/commit/e6eab51]
 created: 2026-12-13
-updated: "2026-12-13T13:16-03:00"
+updated: "2026-12-13T13:17-03:00"
 ---
 
 ## Objetivo
