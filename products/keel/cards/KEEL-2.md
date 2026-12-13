@@ -51,7 +51,7 @@ Migrar o ledger para o padrão de pacotes único e o split Maven, validando o pa
 ### F1 · Split Maven e pacote raiz
 - arquivos: services/keel-ledger/pom.xml, services/keel-ledger/keel-ledger-api/pom.xml, services/keel-ledger/keel-ledger-worker/pom.xml, services/keel-ledger/keel-ledger-workflow-api/pom.xml, services/keel-ledger/keel-ledger-core/pom.xml
 - depende de: —
-- [ ] feito
+- [x] feito
 
 ### F2 · Invariantes na entity e repositório jOOQ
 - arquivos: services/keel-ledger/keel-ledger-core/src/main/java/com/orla/keel/ledger/entity, services/keel-ledger/keel-ledger-core/src/main/java/com/orla/keel/ledger/repository
